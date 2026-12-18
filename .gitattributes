@@ -1,0 +1,2 @@
+# Keep the bundled agent skills out of GitHub's language stats, so the repo shows as TypeScript
+.agents/** linguist-vendored
