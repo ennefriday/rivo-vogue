@@ -4,6 +4,9 @@ import { useState, type CSSProperties } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { TESTIMONIALS_LIST } from '@/lib/homeData';
 
+/** Splits a quote after each punctuation mark. Avoids regex lookbehind, which breaks the script on iOS below 16.4. */
+const phrases = (quote: string) => (quote.match(/[^.!?,]+[.!?,]*/g) ?? [quote]).map((part) => part.trim());
+
 export default function TestimonialsSection() {
   const [active, setActive] = useState(0);
   const count = TESTIMONIALS_LIST.length;
@@ -18,13 +21,13 @@ export default function TestimonialsSection() {
             return (
               <figure key={item.id} inert={!isActive} className="[grid-area:1/1] flex flex-col justify-between gap-10" style={{ zIndex: isActive ? 1 : 0 }}>
                 <blockquote className="font-serif font-[320] text-[clamp(1.5rem,3.5vw,3.4rem)] leading-[1.2] tracking-[-0.02em] max-w-[30em]">
-                  {item.quote.split(/(?<=[.!?,])\s/).map((part, k) => (
+                  {phrases(item.quote).map((part, k) => (
                     <span
                       key={k}
                       style={{ '--i': k, transitionDelay: isActive ? `${0.25 + k * 0.07}s` : '0s' } as CSSProperties}
                       className={`transition-[opacity,filter] ease-couture ${isActive ? 'duration-1000' : 'opacity-0 blur-[6px] duration-300'}`}
                     >
-                      {k === 0 && '“'}{part}{k === item.quote.split(/(?<=[.!?,])\s/).length - 1 ? '”' : ' '}
+                      {k === 0 && '“'}{part}{k === phrases(item.quote).length - 1 ? '”' : ' '}
                     </span>
                   ))}
                 </blockquote>
