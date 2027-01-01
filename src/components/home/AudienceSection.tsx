@@ -1,152 +1,83 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
-import { GownBadgeIcon } from '@/components/icons/GownBadgeIcon';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import Carousel from '@/components/ui/Carousel';
+import Lines from '@/components/ui/Lines';
 import { AUDIENCE_LIST } from '@/lib/homeData';
-import { coutureEase } from '@/lib/animations';
 
 export default function AudienceSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [isDesktop, setIsDesktop] = useState(true);
-
-  useEffect(() => {
-    const handleResize = () => setIsDesktop(window.innerWidth >= 768);
-    handleResize(); // Check on mount
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"]
-  });
-
-  // Subtle parallax offsets for the 3 columns (only used on desktop)
-  const y1 = useTransform(scrollYProgress, [0, 1], [40, -40]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [-30, 30]);
-  const y3 = useTransform(scrollYProgress, [0, 1], [20, -60]);
+  const [active, setActive] = useState(0);
+  const heading = <Lines lines={['Made for', <em key="o">every occasion</em>]} />;
 
   return (
-    <section 
-      ref={sectionRef}
-      className="relative py-20 sm:py-28 bg-brand-charcoal text-brand-ivory px-2 md:px-6 lg:px-12 border-t border-brand-gold/10 overflow-hidden"
-    >
-      
-      {/* ─── Ambient Liquid Glass Accents ─── */}
-      <div className="absolute top-1/3 left-0 w-[500px] h-[500px] bg-brand-pink/[0.04] rounded-full blur-[140px] pointer-events-none mix-blend-screen" aria-hidden="true" />
-      <div className="absolute bottom-10 right-10 w-[600px] h-[600px] bg-brand-gold/[0.05] rounded-full blur-[150px] pointer-events-none mix-blend-screen" aria-hidden="true" />
-
-      <div className="max-w-[1400px] mx-auto relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col justify-end gap-8 pb-10 sm:pb-16 border-b border-brand-gold/20 px-4 md:px-0">
-          <div className="max-w-4xl">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, ease: coutureEase }}
-              className="inline-flex items-center gap-3 mb-6"
-            >
-              <GownBadgeIcon className="w-3.5 h-3.5 text-brand-pink" />
-              <span className="font-sans text-[11px] uppercase tracking-[0.3em] text-brand-pink font-medium">
-                For Women Who Know Their Style
-              </span>
-            </motion.div>
-            <motion.h2
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.9, delay: 0.1, ease: coutureEase }}
-              className="font-serif text-[clamp(2rem,4vw,3.5rem)] font-light text-brand-ivory leading-[1.15] tracking-tight"
-            >
-              Quality fashion for every occasion, thoughtfully made around you.
-            </motion.h2>
+    <section className="pb-[clamp(4.5rem,10vw,10rem)]">
+      {/* Desktop: hovering a name changes the photograph */}
+      <div className="hidden lg:grid gutter grid-cols-12 gap-x-10">
+        <div className="col-span-5">
+          <div className="photo sticky top-24 h-[calc(100svh-8rem)] max-h-[56rem]" data-reveal="photo">
+            <div className="photo-clip">
+              <div className="photo-in">
+                {AUDIENCE_LIST.map((item, i) => (
+                  <Image
+                    key={item.id}
+                    src={item.imageSrc}
+                    alt={i === active ? item.title : ''}
+                    fill
+                    sizes="42vw"
+                    className="object-cover object-top !transition-[clip-path,scale] !duration-[1.1s] !ease-drape"
+                    style={{
+                      zIndex: i === active ? 2 : 1,
+                      clipPath: i === active ? 'inset(0)' : 'inset(100% 0 0 0)',
+                      scale: i === active ? 1 : 1.15,
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
-
-        {/* 6 Audience Cards Grid - Creative Portrait Staggered Layout */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 lg:gap-6 pt-12 md:pt-24 pb-8 md:pb-16">
-          {AUDIENCE_LIST.map((item, index) => {
-            // Assign parallax and staggered margin based on column
-            let yTransform = y1;
-            let marginClass = "";
-            
-            if (index % 3 === 0) {
-              yTransform = y1;
-              marginClass = "md:-mt-12"; 
-            } else if (index % 3 === 1) {
-              yTransform = y2;
-              marginClass = "md:mt-16"; 
-            } else {
-              yTransform = y3;
-              marginClass = "md:mt-4"; 
-            }
-
-            return (
-              <motion.div
-                key={item.id}
-                style={isDesktop ? { y: yTransform } : {}}
-                className={marginClass}
-              >
-                <motion.article
-                  initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                  viewport={{ once: true, margin: isDesktop ? '-50px' : '-20px' }}
-                  transition={{ duration: 0.8, delay: isDesktop ? (index % 3) * 0.1 : 0.1, ease: coutureEase }}
-                  className="group relative overflow-hidden bg-brand-charcoal aspect-[4/5] sm:aspect-[3/4]"
+        <div className="col-span-6 col-start-7 self-center py-10">
+          {heading}
+          <ul className="mt-14 border-t border-ink/15">
+            {AUDIENCE_LIST.map((item, i) => (
+              <li key={item.id} className="border-b border-ink/15">
+                <Link
+                  href={item.href}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  className="group block py-6"
                 >
-                  {/* Image */}
-                  <motion.div 
-                    initial={{ scale: 1.1 }}
-                    whileInView={{ scale: 1 }}
-                    transition={{ duration: 1.2, ease: "easeOut" }}
-                    className="absolute inset-0 w-full h-full"
-                  >
-                    <Image
-                      src={item.imageSrc}
-                      alt={item.title}
-                      fill
-                      priority={index < 2} // Optimize mobile speed by preloading top images
-                      className="object-cover transition-transform duration-1000 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 25vw"
-                    />
-                  </motion.div>
-
-                  {/* Dark Gradient Overlay for text readability */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/10 to-black/90 pointer-events-none transition-opacity duration-700 group-hover:opacity-100" />
-
-                  {/* Content */}
-                  <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-8 z-10 pointer-events-none">
-                    {/* Title on Top */}
-                    <motion.h3 
-                      initial={{ opacity: 0, y: -10 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.6, delay: 0.3 }}
-                      className="font-serif text-2xl sm:text-3xl font-light text-brand-ivory drop-shadow-lg transform transition-all duration-700 group-hover:translate-y-2 group-hover:text-brand-gold"
-                    >
-                      {item.title}
-                    </motion.h3>
-
-                    {/* Description on Bottom */}
-                    <motion.p 
-                      initial={{ opacity: 0, y: 10 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.6, delay: 0.4 }}
-                      className="font-sans text-sm sm:text-base text-brand-ivory/90 font-light leading-relaxed drop-shadow-md transform transition-all duration-700 group-hover:-translate-y-2 opacity-90 group-hover:opacity-100"
-                    >
-                      {item.description}
-                    </motion.p>
-                  </div>
-                </motion.article>
-              </motion.div>
-            );
-          })}
+                  <span className={`display-3 flex items-center justify-between gap-6 transition-[translate,color] duration-700 ease-couture ${i === active ? 'translate-x-4 text-ink' : 'text-ink/55'}`}>
+                    {item.title}
+                    <ArrowRight className={`w-5 h-5 shrink-0 mr-4 transition-[opacity,translate] duration-700 ease-couture ${i === active ? 'opacity-100' : 'opacity-0 -translate-x-4'}`} aria-hidden="true" />
+                  </span>
+                  <span className={`grid transition-[grid-template-rows,opacity] duration-700 ease-couture ${i === active ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                    <span className="overflow-hidden">
+                      <span className="block pt-3 pl-4 max-w-[46ch] text-ink/75">{item.description}</span>
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-
       </div>
+
+      {/* Phones and tablets */}
+      <Carousel label="Who we dress" heading={heading} className="lg:hidden">
+        {AUDIENCE_LIST.map((item) => (
+          <Link key={item.id} href={item.href} className="group shrink-0 snap-start w-[76vw] max-w-[22rem]">
+            <span className="relative block aspect-[4/5] overflow-hidden bg-shell">
+              <Image src={item.imageSrc} alt="" fill sizes="(max-width: 480px) 76vw, 352px" className="object-cover object-top" />
+            </span>
+            <h3 className="display-3 mt-5">{item.title}</h3>
+            <p className="mt-2 text-ink/75">{item.description}</p>
+          </Link>
+        ))}
+      </Carousel>
     </section>
   );
 }

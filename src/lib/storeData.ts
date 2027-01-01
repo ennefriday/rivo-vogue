@@ -6,6 +6,8 @@ export type Product = {
   name: string;
   category: ProductCategory;
   price: string;
+  /** Price before a reduction. Shows a Sale tag when set. */
+  originalPrice?: string;
   shortDescription: string;
   fullDescription: string;
   coverImage: string;
@@ -40,6 +42,7 @@ export const storeProducts: Product[] = [
     name: 'Ivory Duchess Satin Bridal Dress',
     category: 'Dresses',
     price: '₦450,000',
+    originalPrice: '₦550,000',
     shortDescription: 'Exquisite Ivory Duchess Satin Bridal Dress crafted for perfection.',
     fullDescription: 'Experience the ultimate luxury with our Ivory Duchess Satin Bridal Dress. Perfectly tailored to elevate your presence on any occasion.',
     coverImage: '/store/dress/dress2.1.webp',
@@ -106,6 +109,7 @@ export const storeProducts: Product[] = [
     name: 'Signature Scent 3',
     category: 'Perfumes',
     price: '₦75,000',
+    originalPrice: '₦85,000',
     shortDescription: 'An alluring blend of premium ingredients.',
     fullDescription: 'A captivating fragrance that leaves a lasting impression, perfect for both day and evening wear.',
     coverImage: '/store/perfume/per3.png',
@@ -252,12 +256,10 @@ export const storeProducts: Product[] = [
     price: '₦85,000',
     shortDescription: 'Hand-beaded pearl evening clutch with a gold-tone clasp.',
     fullDescription: 'Elevate your evening or bridal look with this exquisite hand-beaded pearl clutch. Designed in-house, it features a sturdy metallic frame, a lush velvet interior, and a detachable gold chain for versatile carrying options. A true statement piece for the sophisticated woman.',
-    coverImage: '/placeholder-bag-1.jpg',
-    hoverImage: '/placeholder-bag-1-hover.jpg',
+    coverImage: '/store/bag/bag_1.jpg',
+    hoverImage: '/store/bag/bag_1.jpg',
     galleryImages: [
-      '/placeholder-bag-1.jpg',
-      '/placeholder-bag-1-hover.jpg',
-      '/placeholder-bag-1-detail.jpg'
+      '/store/bag/bag_1.jpg',
     ],
     details: [
       { label: 'Material', value: 'Faux Pearls & Satin' },
@@ -276,12 +278,10 @@ export const storeProducts: Product[] = [
     price: '₦120,000',
     shortDescription: 'Classic stiletto pumps adorned with Swarovski crystals.',
     fullDescription: 'Step into luxury. These pointed-toe pumps are meticulously crafted from premium satin and encrusted with light-catching crystals. The 100mm stiletto heel provides elegant elevation while the padded leather insole ensures comfort throughout your event.',
-    coverImage: '/placeholder-shoe-1.jpg',
-    hoverImage: '/placeholder-shoe-1-hover.jpg',
+    coverImage: '/store/shoes/shoe_1.jpg',
+    hoverImage: '/store/shoes/shoe_1.jpg',
     galleryImages: [
-      '/placeholder-shoe-1.jpg',
-      '/placeholder-shoe-1-hover.jpg',
-      '/placeholder-shoe-1-detail.jpg'
+      '/store/shoes/shoe_1.jpg',
     ],
     details: [
       { label: 'Material', value: 'Silk Satin & Crystals' },
@@ -299,11 +299,10 @@ export const storeProducts: Product[] = [
     price: '₦65,000',
     shortDescription: 'An intoxicating blend of rose, amber, and deep agarwood.',
     fullDescription: 'Our signature scent. A highly concentrated Eau de Parfum that leaves an unforgettable trail. It opens with bright notes of Turkish rose, settling into a warm heart of amber, and finishing with a profound, lasting base of premium oud wood.',
-    coverImage: '/placeholder-perfume-1.jpg',
-    hoverImage: '/placeholder-perfume-1-hover.jpg',
+    coverImage: '/store/perfume/per1.png',
+    hoverImage: '/store/perfume/per1.png',
     galleryImages: [
-      '/placeholder-perfume-1.jpg',
-      '/placeholder-perfume-1-hover.jpg',
+      '/store/perfume/per1.png',
     ],
     details: [
       { label: 'Volume', value: '100ml / 3.4 fl oz' },
@@ -322,11 +321,10 @@ export const storeProducts: Product[] = [
     price: '₦150,000',
     shortDescription: 'A structured, everyday luxury tote in blush pink.',
     fullDescription: 'The perfect companion for the modern woman. Crafted from top-grain calfskin leather, this tote offers ample space for daily essentials without compromising its sleek silhouette. Features a magnetic closure and an interior zip pocket.',
-    coverImage: '/placeholder-bag-2.jpg',
-    hoverImage: '/placeholder-bag-2-hover.jpg',
+    coverImage: '/store/bag/bag_2.jpg',
+    hoverImage: '/store/bag/bag_2.jpg',
     galleryImages: [
-      '/placeholder-bag-2.jpg',
-      '/placeholder-bag-2-hover.jpg',
+      '/store/bag/bag_2.jpg',
     ],
     details: [
       { label: 'Material', value: 'Top-Grain Calfskin' },
@@ -342,11 +340,10 @@ export const storeProducts: Product[] = [
     price: '₦95,000',
     shortDescription: 'Elegant gold metallic sandals perfect for Asoebi and events.',
     fullDescription: 'Designed to complement both traditional Asoebi and modern evening gowns. These sandals feature delicate, supportive straps and a comfortable 85mm block heel, allowing you to dance the night away in style.',
-    coverImage: '/placeholder-shoe-2.jpg',
-    hoverImage: '/placeholder-shoe-2-hover.jpg',
+    coverImage: '/store/shoes/shoe_2.jpg',
+    hoverImage: '/store/shoes/shoe_2.jpg',
     galleryImages: [
-      '/placeholder-shoe-2.jpg',
-      '/placeholder-shoe-2-hover.jpg',
+      '/store/shoes/shoe_2.jpg',
     ],
     details: [
       { label: 'Material', value: 'Metallic Nappa Leather' },
@@ -362,11 +359,10 @@ export const storeProducts: Product[] = [
     price: '₦55,000',
     shortDescription: 'A seductive white floral fragrance with vanilla undertones.',
     fullDescription: 'Feminine and alluring. Midnight Bloom captures the essence of a moonlit garden. Intoxicating tuberose and jasmine are balanced perfectly with a warm, sweet vanilla absolute base.',
-    coverImage: '/placeholder-perfume-2.jpg',
-    hoverImage: '/placeholder-perfume-2-hover.jpg',
+    coverImage: '/store/perfume/per2.png',
+    hoverImage: '/store/perfume/per2.png',
     galleryImages: [
-      '/placeholder-perfume-2.jpg',
-      '/placeholder-perfume-2-hover.jpg',
+      '/store/perfume/per2.png',
     ],
     details: [
       { label: 'Volume', value: '100ml / 3.4 fl oz' },

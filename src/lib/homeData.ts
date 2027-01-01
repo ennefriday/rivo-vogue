@@ -5,18 +5,7 @@ export interface AudienceItem {
   description: string;
   badge: string;
   imageSrc: string;
-}
-
-export interface StoreItem {
-  id: string;
-  name: string;
-  category: 'Dresses' | 'Bags' | 'Shoes' | 'Perfumes' | 'Accessories';
-  price: string;
-  originalPrice?: string;
-  description: string;
-  imageSrc: string;
-  hoverImageSrc?: string;
-  isNew?: boolean;
+  href: string;
 }
 
 export interface TransformationPillar {
@@ -51,6 +40,9 @@ export interface PortfolioItem {
   mediaSrc: string;
   aspectRatio: 'portrait' | 'landscape' | 'square';
   caption: string;
+  posterSrc?: string;
+  /** Width divided by height, used to lay out the portfolio row. */
+  ratio: number;
 }
 
 export interface TestimonialItem {
@@ -70,6 +62,7 @@ export interface TestimonialItem {
 export const AUDIENCE_LIST: AudienceItem[] = [
   {
     id: 'brides',
+    href: '/services/wedding-gowns',
     title: 'Brides-to-Be',
     subtitle: 'Bridal Royalty',
     description: 'Breathtaking bridal gowns crafted to make your dream day unforgettable.',
@@ -78,6 +71,7 @@ export const AUDIENCE_LIST: AudienceItem[] = [
   },
   {
     id: 'bridal-trains',
+    href: '/services/bridal-accessories',
     title: 'Bridesmaids & Bridal Trains',
     subtitle: 'Coordinated Harmony',
     description: 'Elegant, perfectly coordinated dresses for your bridal party that look expensive but fit your budget.',
@@ -86,6 +80,7 @@ export const AUDIENCE_LIST: AudienceItem[] = [
   },
   {
     id: 'asoebi-groups',
+    href: '/services/asoebi-specialization',
     title: 'Wedding Guests & Asoebi Groups',
     subtitle: 'Cultural Splendor',
     description: 'Head-turning bespoke styles tailored with precision, ensuring you stand out brilliantly at every celebration.',
@@ -94,6 +89,7 @@ export const AUDIENCE_LIST: AudienceItem[] = [
   },
   {
     id: 'gala-attendees',
+    href: '/services/custom-tailoring',
     title: 'Red Carpet & Gala Attendees',
     subtitle: 'High-Society Glamour',
     description: 'Showstopping evening gowns that deliver red-carpet glamour and sophisticated style at an accessible price.',
@@ -102,6 +98,7 @@ export const AUDIENCE_LIST: AudienceItem[] = [
   },
   {
     id: 'fashion-forward',
+    href: '/services/designer-bags-shoes',
     title: 'Fashion-Forward Women',
     subtitle: 'Curated Elegance',
     description: 'Curated statement accessories and premium footwear designed to elevate your look effortlessly.',
@@ -110,6 +107,7 @@ export const AUDIENCE_LIST: AudienceItem[] = [
   },
   {
     id: 'luxury-shoppers',
+    href: '/store',
     title: 'Curated Luxury Shoppers',
     subtitle: 'Exclusive Boutique',
     description: 'Exclusive ready-to-wear pieces offering international boutique quality without the extravagant markup.',
@@ -121,91 +119,16 @@ export const AUDIENCE_LIST: AudienceItem[] = [
 /* ─────────────────────────────────────────────────────────────
  * STORE SHOWCASE (Curated Items)
  * ───────────────────────────────────────────────────────────── */
-export const STORE_SHOWCASE: StoreItem[] = [
-  {
-    id: 'regal-emerald-gown',
-    name: 'Regal Emerald Velvet Gown',
-    category: 'Dresses',
-    price: '₦250,000',
-    description: 'Breathtaking evening gown featuring architectural off-shoulder neckline and rich velvet.',
-    imageSrc: '/store/dress/dress1.1.webp',
-    hoverImageSrc: '/store/dress/dress1.2.webp',
-    isNew: true,
-  },
-  {
-    id: 'ivory-bridal-satin',
-    name: 'Ivory Duchess Satin Bridal Dress',
-    category: 'Dresses',
-    price: '₦450,000',
-    originalPrice: '₦550,000',
-    description: 'Sculpted mermaid silhouette in heavyweight duchess satin with exquisite detailing.',
-    imageSrc: '/store/dress/dress2.1.webp',
-    hoverImageSrc: '/store/dress/dress2.2.webp',
-  },
-  {
-    id: 'champagne-lace-asoebi',
-    name: 'Champagne Lace Asoebi Dress',
-    category: 'Dresses',
-    price: '₦180,000',
-    description: 'Hand-beaded lace dress with intricate detailing and train for grand occasions.',
-    imageSrc: '/store/dress/dress3.1.webp',
-    hoverImageSrc: '/store/dress/dress3.2.webp',
-    isNew: true,
-  },
-  {
-    id: 'oud-imperiale',
-    name: 'Oud Impériale Extrait de Parfum',
-    category: 'Perfumes',
-    price: '₦95,000',
-    description: 'A heady fusion of royal amber, smoky Cambodian oud, and velvety Bulgarian damask rose.',
-    imageSrc: '/store/perfume/per1.png',
-  },
-  {
-    id: 'floral-symphony',
-    name: 'Floral Symphony Eau de Parfum',
-    category: 'Perfumes',
-    price: '₦75,000',
-    originalPrice: '₦85,000',
-    description: 'A delicate blend of jasmine, white peony, and warm vanilla musk for elegant wear.',
-    imageSrc: '/store/perfume/per3.png',
-    isNew: true,
-  },
-  {
-    id: 'luxury-bag-5',
-    name: 'Luxury Bag 5',
-    category: 'Bags',
-    price: '₦210,000',
-    description: 'An eye-catching luxury bag, beautifully presented.',
-    imageSrc: '/store/bag/bag_5.jpg',
-    hoverImageSrc: '/store/bag/bag_5.jpg',
-  },
-  {
-    id: 'luxury-bag-7',
-    name: 'Luxury Bag 7',
-    category: 'Bags',
-    price: '₦210,000',
-    description: 'An eye-catching luxury bag, beautifully presented.',
-    imageSrc: '/store/bag/bag_7.jpg',
-    hoverImageSrc: '/store/bag/bag_7.jpg',
-  },
-  {
-    id: 'luxury-shoe-4',
-    name: 'Luxury Shoe 4',
-    category: 'Shoes',
-    price: '₦180,000',
-    description: 'An elegant women\'s designer shoe.',
-    imageSrc: '/store/shoes/shoe_4.jpg',
-    hoverImageSrc: '/store/shoes/shoe_4.jpg',
-  },
-  {
-    id: 'luxury-shoe-5',
-    name: 'Luxury Shoe 5',
-    category: 'Shoes',
-    price: '₦180,000',
-    description: 'An elegant women\'s designer shoe.',
-    imageSrc: '/store/shoes/shoe_5.jpg',
-    hoverImageSrc: '/store/shoes/shoe_5.jpg',
-  }
+/** Slugs of store products featured on the home page. Names and prices come from storeData. */
+export const STORE_SHOWCASE_SLUGS = [
+  'regal-emerald-velvet-gown',
+  'ivory-duchess-satin',
+  'champagne-lace-asoebi',
+  'signature-scent-7',
+  'luxury-bag-5',
+  'luxury-bag-7',
+  'luxury-shoe-4',
+  'luxury-shoe-5',
 ];
 
 /* ─────────────────────────────────────────────────────────────
@@ -332,6 +255,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'image',
     mediaSrc: '/portfolio/bride-to-be.webp',
+    ratio: 0.74,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   },
@@ -341,6 +265,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'image',
     mediaSrc: '/portfolio/bride1.webp',
+    ratio: 0.88,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   },
@@ -350,6 +275,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'image',
     mediaSrc: '/portfolio/bride2.webp',
+    ratio: 0.89,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   },
@@ -359,6 +285,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'image',
     mediaSrc: '/portfolio/bride3.webp',
+    ratio: 1.12,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   },
@@ -368,6 +295,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Asoebi & Party',
     mediaType: 'image',
     mediaSrc: '/portfolio/asoebi.webp',
+    ratio: 0.74,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   },
@@ -377,6 +305,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Asoebi & Party',
     mediaType: 'image',
     mediaSrc: '/portfolio/aseobi2.webp',
+    ratio: 0.75,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   },
@@ -386,6 +315,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'image',
     mediaSrc: '/portfolio/bride4.webp',
+    ratio: 0.70,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   },
@@ -395,6 +325,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'image',
     mediaSrc: '/portfolio/bride5.webp',
+    ratio: 0.81,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   }
@@ -407,6 +338,8 @@ export const PORTFOLIO_VIDEOS: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'video',
     mediaSrc: 'https://res.cloudinary.com/dwrcqtkjc/video/upload/v1787923377/port1_fqm0h8.mp4',
+    ratio: 0.5625,
+    posterSrc: '/media/portfolio-1-poster.webp',
     aspectRatio: 'portrait',
     caption: 'Hand-beaded cathedral gown featuring ivory Swarovski crystals and embroidered Chantilly lace overlay.',
   },
@@ -416,6 +349,8 @@ export const PORTFOLIO_VIDEOS: PortfolioItem[] = [
     category: 'Bespoke Couture',
     mediaType: 'video',
     mediaSrc: 'https://res.cloudinary.com/dwrcqtkjc/video/upload/v1787923934/port2_yoh7l2.mp4',
+    ratio: 0.5625,
+    posterSrc: '/media/portfolio-2-poster.webp',
     aspectRatio: 'portrait',
     caption: 'Fluid silk georgette drape and structural corsetry in motion during bridal preview.',
   },

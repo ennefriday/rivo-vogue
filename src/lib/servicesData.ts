@@ -61,7 +61,7 @@ export const servicesList: Service[] = [
     fullDescription: 'Our bridal service offers you the opportunity to wear a breathtaking, high-end designer gown. Each dress in our collection is meticulously maintained and tailored for a flawless fit.',
     coverImage: '/sercard/bridecard.webp',
     videoOverview: {
-      src: 'https://res.cloudinary.com/dwrcqtkjc/video/upload/v1787923934/port2_yoh7l2.mp4',
+      src: 'https://res.cloudinary.com/dwrcqtkjc/video/upload/v1787923377/port1_fqm0h8.mp4',
       overlayText: 'Experience True Elegance'
     },
     galleryImages: [
@@ -94,7 +94,7 @@ export const servicesList: Service[] = [
     shortDescription: 'Complete your perfect look with elegant tiaras, veils, and statement pieces.',
     fullDescription: 'The perfect gown requires the perfect accents. Our curated collection of bridal accessories ensures every detail of your ensemble is cohesive, luxurious, and uniquely you.',
     coverImage: '/sercard/bridalstyle.webp',
-    galleryImages: [{ id: 1, src: '/placeholder-1.jpg', alt: 'Accessory', aspect: 'square' }],
+    galleryImages: [],
     process: [
       { step: '01', title: 'Choose Your Package', description: 'Browse our promo packages and select the one that suits your style and budget.' },
       { step: '02', title: 'Book & Confirm', description: 'Contact us to check availability for your event date and reserve your package.' },
@@ -118,7 +118,10 @@ export const servicesList: Service[] = [
     shortDescription: 'Honor your heritage with breathtaking, meticulously crafted traditional attire.',
     fullDescription: 'Celebrate your heritage with breathtaking traditional garments. From intricate beadwork to luxurious Aso Oke, we create traditional bridal wear that commands attention and honors culture.',
     coverImage: '/sercard/aseobi.webp',
-    galleryImages: [{ id: 1, src: '/placeholder-1.jpg', alt: 'Traditional Bride', aspect: 'portrait' }],
+    galleryImages: [
+      { id: 1, src: '/portfolio/asoebi.webp', alt: 'Three guests in matching gold asoebi', aspect: 'portrait' },
+      { id: 2, src: '/portfolio/aseobi2.webp', alt: 'White lace asoebi with a purple gele', aspect: 'portrait' },
+    ],
     process: [
       { step: '01', title: 'Share Your Style', description: 'Tell us about your event, preferred style, colours, and fabric.' },
       { step: '02', title: 'Choose Your Design', description: 'Select a style from our collection or share your preferred inspiration.' },
@@ -141,7 +144,7 @@ export const servicesList: Service[] = [
     shortDescription: 'Experience the ultimate luxury of a masterpiece designed exclusively for you.',
     fullDescription: 'Experience the ultimate luxury of a dress made exclusively for you. From the initial sketch to the final stitch, our bespoke service is a collaborative journey to bring your most elaborate fashion dreams to life.',
     coverImage: '/sercard/bespoke.webp',
-    galleryImages: [{ id: 1, src: '/placeholder-1.jpg', alt: 'Bespoke Dress', aspect: 'portrait' }],
+    galleryImages: [],
     process: [
       { step: '01', title: 'Consultation', description: 'Share your style, occasion, measurements, and preferences with us.' },
       { step: '02', title: 'Design & Fabric Selection', description: 'Choose your preferred design, fabric, colours, and finishing details.' },
@@ -169,7 +172,7 @@ export const servicesList: Service[] = [
     shortDescription: 'Step out in style with our premium selection of designer footwear and handbags.',
     fullDescription: 'Elevate any outfit with our handpicked collection of luxury bags and shoes. Crafted from the finest materials, our accessories are designed to make a statement and stand the test of time.',
     coverImage: '/services/designer_bag_hero.jpg',
-    galleryImages: [{ id: 1, src: '/placeholder-1.jpg', alt: 'Designer Bag', aspect: 'square' }],
+    galleryImages: [],
     process: [
       { step: '01', title: 'Browse Collection', description: 'Explore our available shoes, perfumes, and dresses.' },
       { step: '02', title: 'Choose Your Favourite', description: 'Select the product you love and view its details.' },
@@ -187,7 +190,7 @@ export const servicesList: Service[] = [
     shortDescription: 'Leave a lasting impression with our exclusive collection of captivating scents.',
     fullDescription: 'Discover your signature scent from our exquisite range of luxury perfumes. Sourced from the finest perfumeries, these fragrances are designed to captivate and endure.',
     coverImage: '/services/luxury_perfume_hero.jpg',
-    galleryImages: [{ id: 1, src: '/placeholder-1.jpg', alt: 'Luxury Perfume', aspect: 'portrait' }],
+    galleryImages: [],
     process: [
       { step: '01', title: 'Browse Collection', description: 'Explore our available shoes, perfumes, and dresses.' },
       { step: '02', title: 'Choose Your Favourite', description: 'Select the product you love and view its details.' },

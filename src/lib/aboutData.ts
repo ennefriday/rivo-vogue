@@ -1,16 +1,3 @@
-import { 
-  Users, 
-  Star, 
-  Crown, 
-  Scissors, 
-  HeartHandshake, 
-  Clock, 
-  CheckCircle2, 
-  Sparkles,
-  Eye,
-  Target
-} from 'lucide-react';
-
 export const aboutHeroData = {
   title: "About Rivo Vogue",
   description: "Crafting unforgettable bridal experiences and bespoke fashion for those who demand excellence.",
@@ -29,13 +16,11 @@ export const ourStoryData = {
 export const visionMissionData = {
   vision: {
     title: "Our Vision",
-    description: "To be the ultimate destination for luxury fashion and bridal elegance in Nigeria, recognized for unparalleled craftsmanship, timeless designs, and empowering the next generation of creative fashion leaders.",
-    icon: Eye
+    description: "To be the ultimate destination for luxury fashion and bridal elegance in Nigeria, recognized for unparalleled craftsmanship, timeless designs, and empowering the next generation of creative fashion leaders."
   },
   mission: {
     title: "Our Mission",
-    description: "To craft breathtaking, bespoke garments that celebrate individuality and heritage. We are dedicated to providing a premium, seamless experience for every client, while fostering a thriving community of skilled artisans through our fashion academy.",
-    icon: Target
+    description: "To craft breathtaking, bespoke garments that celebrate individuality and heritage. We are dedicated to providing a premium, seamless experience for every client, while fostering a thriving community of skilled artisans through our fashion academy."
   }
 };
 
@@ -52,32 +37,27 @@ export const ourValuesData = {
     {
       id: "quality",
       title: "Quality Craftsmanship",
-      description: "Every stitch is placed with intention. We use only the finest materials to ensure our creations stand the test of time.",
-      icon: Star
+      description: "Every stitch is placed with intention. We use only the finest materials to ensure our creations stand the test of time."
     },
     {
       id: "detail",
       title: "Attention to Detail",
-      description: "From the first measurement to the final fitting, we obsess over the details so you don't have to.",
-      icon: Scissors
+      description: "From the first measurement to the final fitting, we obsess over the details so you don't have to."
     },
     {
       id: "customer",
       title: "Customer-First Approach",
-      description: "Your vision is our blueprint. We listen, adapt, and deliver an experience tailored entirely to you.",
-      icon: HeartHandshake
+      description: "Your vision is our blueprint. We listen, adapt, and deliver an experience tailored entirely to you."
     },
     {
       id: "timeliness",
       title: "Timeliness",
-      description: "We respect your time. Deadlines are sacred to us, ensuring you're ready well before your big event.",
-      icon: Clock
+      description: "We respect your time. Deadlines are sacred to us, ensuring you're ready well before your big event."
     },
     {
       id: "luxury",
       title: "Affordable Luxury",
-      description: "We believe premium experiences and stunning aesthetics shouldn't be out of reach.",
-      icon: CheckCircle2
+      description: "We believe premium experiences and stunning aesthetics shouldn't be out of reach."
     }
   ]
 };
