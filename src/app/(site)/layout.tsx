@@ -23,8 +23,9 @@ const publicSans = Public_Sans({
 });
 
 // Runs before first paint: turns scroll reveals on, and plays the logo opening once per visit.
+// The opening is always cleared after 4.5s, so it can never cover the page if a browser skips animations.
 // If the page's own script never loads, reveals are switched off again so nothing stays hidden.
-const BOOT = `(function(d){d.dataset.js='';try{if(!sessionStorage.rvIntro&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='on';sessionStorage.rvIntro='1'}}catch(e){}setTimeout(function(){window.__revealReady||delete d.dataset.js},6000)})(document.documentElement)`;
+const BOOT = `(function(d){d.dataset.js='';try{if(!sessionStorage.rvIntro&&window.CSS&&CSS.supports('translate','0 1px')&&CSS.supports('clip-path','inset(0)')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='on';sessionStorage.rvIntro='1'}}catch(e){}setTimeout(function(){delete d.dataset.intro},4500);setTimeout(function(){window.__revealReady||delete d.dataset.js},6000)})(document.documentElement)`;
 
 export const metadata: Metadata = {
   title: {
