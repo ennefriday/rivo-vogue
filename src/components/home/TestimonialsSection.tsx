@@ -1,14 +1,14 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { GownBadgeIcon } from '@/components/icons/GownBadgeIcon';
 import { TESTIMONIALS_LIST, TestimonialItem } from '@/lib/homeData';
 import { coutureEase } from '@/lib/animations';
 
 const TestimonialCard = ({ item }: { item: TestimonialItem }) => {
   return (
-    <div className="w-[320px] sm:w-[400px] h-full shrink-0 rounded-3xl bg-white/[0.03] border border-white/10 p-8 sm:p-10 flex flex-col justify-between md:backdrop-blur-md hover:bg-white/[0.05] hover:border-brand-gold/30 transition-all duration-500 group cursor-default">
+    <div className="w-[82vw] max-w-[340px] sm:w-[400px] sm:max-w-none h-auto shrink-0 snap-start rounded-3xl bg-white/[0.03] border border-white/10 p-6 sm:p-10 flex flex-col justify-between md:backdrop-blur-md hover:bg-white/[0.05] hover:border-brand-gold/30 transition-all duration-500 group cursor-default">
       
       {/* Top: Quote */}
       <div className="flex-1">
@@ -39,7 +39,7 @@ const TestimonialCard = ({ item }: { item: TestimonialItem }) => {
 
 export default function TestimonialsSection() {
   return (
-    <section className="relative py-28 sm:py-36 bg-brand-charcoal text-brand-ivory overflow-hidden border-t border-brand-gold/10">
+    <section className="relative py-16 sm:py-28 bg-brand-charcoal text-brand-ivory overflow-hidden border-t border-brand-gold/10">
       
       {/* Ambient Liquid Glass lighting */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-brand-gold/[0.05] rounded-full blur-[150px] pointer-events-none mix-blend-screen" aria-hidden="true" />
@@ -47,7 +47,7 @@ export default function TestimonialsSection() {
       <div className="relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-16 pb-12 sm:pb-20 border-b border-brand-gold/10 mb-12 sm:mb-20">
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-16 pb-6 sm:pb-12">
           <div className="max-w-3xl text-left">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -57,7 +57,7 @@ export default function TestimonialsSection() {
               className="inline-flex items-center gap-3 mb-4 sm:mb-6"
             >
               <GownBadgeIcon className="w-3.5 h-3.5 text-brand-pink" />
-              <span className="font-sans text-[11px] uppercase tracking-[0.3em] text-brand-pink font-medium">
+              <span className="font-sans text-xs uppercase tracking-[0.2em] text-brand-pink font-medium">
                 What Our Clients Say
               </span>
             </motion.div>
@@ -89,18 +89,18 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Infinite Marquee Container */}
-        <div className="relative w-full overflow-hidden mask-edges py-4">
-          <div className="flex w-max animate-[marquee_40s_linear_infinite] hover:[animation-play-state:paused]">
+        <div className="relative w-full overflow-hidden md:mask-edges py-4">
+          <div className="flex md:w-max overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar scroll-px-6 md:animate-[marquee_40s_linear_infinite] md:hover:[animation-play-state:paused]">
             
             {/* Group 1 */}
-            <div className="flex shrink-0 gap-6 px-3">
+            <div className="flex shrink-0 gap-4 md:gap-6 px-6 md:px-3">
               {TESTIMONIALS_LIST.map((item) => (
                 <TestimonialCard key={item.id} item={item} />
               ))}
             </div>
 
             {/* Group 2 (Duplicate for infinite loop) */}
-            <div className="flex shrink-0 gap-6 px-3" aria-hidden="true">
+            <div className="hidden md:flex shrink-0 gap-6 px-3" aria-hidden="true">
               {TESTIMONIALS_LIST.map((item) => (
                 <TestimonialCard key={`${item.id}-dup`} item={item} />
               ))}

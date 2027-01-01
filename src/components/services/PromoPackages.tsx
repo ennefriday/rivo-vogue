@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { m as motion, useInView } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { coutureEase } from '@/lib/animations';
 
@@ -118,7 +118,6 @@ export function PromoPackages() {
       {/* Background Ambience */}
       <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-brand-pink/[0.03] rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-brand-gold/[0.04] rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03] mix-blend-overlay pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10" ref={containerRef}>
         

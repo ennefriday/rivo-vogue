@@ -4,6 +4,8 @@ import "../globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
+import MobileActionBar from "@/components/layout/MobileActionBar";
+import MotionProvider from "@/components/layout/MotionProvider";
 
 // Configure elegant serif and refined sans
 const fraunces = Fraunces({ 
@@ -50,6 +52,7 @@ export default function RootLayout({
           Skip to main content
         </a>
 
+        <MotionProvider>
         {/* Global Floating/Sticky Header */}
         <Navbar />
 
@@ -60,9 +63,11 @@ export default function RootLayout({
 
         {/* Global Floating WhatsApp Consultation Action */}
         <WhatsAppButton />
+        <MobileActionBar />
 
         {/* Global Asymmetrical Editorial Footer */}
         <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, useSpring, useMotionValue, useInView } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Crown, ShieldCheck, Clock, Sparkles } from 'lucide-react';
 import { TRUST_PILLARS, STATS_LIST } from '@/lib/homeData';
 import { GownBadgeIcon } from '@/components/icons/GownBadgeIcon';
@@ -14,41 +13,13 @@ const iconMap = {
   Sparkles,
 };
 
-function StatCounter({ value, label }: { value: string; label: string }) {
-  const match = value.match(/^(\d+)(.*)$/);
-  const number = match ? parseInt(match[1], 10) : 0;
-  const suffix = match ? match[2] : '';
-  
-  const motionValue = useMotionValue(0);
-  const springValue = useSpring(motionValue, {
-    damping: 60,
-    stiffness: 100,
-  });
-  const ref = useRef(null);
-  const isInView = useInView(ref, { margin: "-20% 0px -20% 0px" });
-  
-  const [displayValue, setDisplayValue] = useState(0);
-
-  useEffect(() => {
-    if (isInView) {
-      motionValue.set(number);
-    } else {
-      motionValue.set(0);
-    }
-  }, [isInView, motionValue, number]);
-
-  useEffect(() => {
-    return springValue.on("change", (latest) => {
-      setDisplayValue(Math.floor(latest));
-    });
-  }, [springValue]);
-
+function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <div ref={ref} className="flex flex-col items-center lg:items-start text-center lg:text-left flex-1">
+    <div className="flex flex-col items-center lg:items-start text-center lg:text-left flex-1">
       <span className="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-[#A64D6A] tracking-tight tabular-nums mb-3">
-        {displayValue}{suffix}
+        {value}
       </span>
-      <span className="font-serif text-sm sm:text-lg md:text-xl font-light text-balance max-w-[150px] sm:max-w-none mx-auto lg:mx-0">
+      <span className="font-serif text-base md:text-xl font-light text-balance max-w-[150px] sm:max-w-none mx-auto lg:mx-0">
         {label}
       </span>
     </div>
@@ -57,12 +28,12 @@ function StatCounter({ value, label }: { value: string; label: string }) {
 
 export default function TrustSection() {
   return (
-    <section className="relative py-28 sm:py-36 px-6 sm:px-8 lg:px-12 overflow-hidden">
+    <section className="relative py-16 sm:py-28 px-6 sm:px-8 lg:px-12 overflow-hidden">
       
       <div className="max-w-[1400px] mx-auto relative z-10">
         
         {/* Section Header */}
-        <div className="max-w-2xl mb-20 sm:mb-24">
+        <div className="max-w-2xl mb-10 sm:mb-20">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -71,7 +42,7 @@ export default function TrustSection() {
             className="inline-flex items-center gap-3 mb-4"
           >
             <GownBadgeIcon className="w-3.5 h-3.5 text-[#A64D6A]" />
-            <span className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#A64D6A] font-medium">
+            <span className="font-sans text-xs uppercase tracking-[0.2em] text-[#A64D6A] font-medium">
               Why Choose Us
             </span>
           </motion.div>
@@ -99,7 +70,7 @@ export default function TrustSection() {
         </div>
 
         {/* 4 Trust Blocks */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-24 sm:mb-32">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 mb-10 sm:mb-24">
           {TRUST_PILLARS.map((pillar, index) => {
             const Icon = iconMap[pillar.iconName as keyof typeof iconMap];
 
@@ -110,10 +81,10 @@ export default function TrustSection() {
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: '-50px' }}
                 transition={{ duration: 0.7, delay: index * 0.1, ease: coutureEase }}
-                className="rounded-3xl bg-current/[0.03] border border-current/10 md:backdrop-blur-xl hover:bg-current/[0.05] hover:border-brand-pink/40 p-8 flex flex-col justify-between transition-all duration-500 hover:shadow-[0_20px_60px_-15px_rgba(229,140,164,0.2)]"
+                className="rounded-3xl bg-current/[0.03] border border-current/10 md:backdrop-blur-xl hover:bg-current/[0.05] hover:border-brand-pink/40 p-6 sm:p-8 flex flex-col justify-between transition-all duration-500 hover:shadow-[0_20px_60px_-15px_rgba(229,140,164,0.2)]"
               >
                 <div>
-                  <div className="w-14 h-14 rounded-2xl bg-[#A64D6A]/10 border border-[#A64D6A]/30 flex items-center justify-center text-[#A64D6A] mb-8">
+                  <div className="w-14 h-14 rounded-2xl bg-[#A64D6A]/10 border border-[#A64D6A]/30 flex items-center justify-center text-[#A64D6A] mb-5 sm:mb-8">
                     <Icon className="w-7 h-7" />
                   </div>
                   <h3 className="font-serif text-2xl font-light mb-4 leading-snug">
@@ -124,10 +95,6 @@ export default function TrustSection() {
                   </p>
                 </div>
 
-                <div className="mt-10 pt-6 border-t border-current/10 flex items-center justify-between text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#A64D6A]/90">
-                  <span>Standard of Excellence</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#A64D6A]" />
-                </div>
               </motion.article>
             );
           })}
@@ -143,7 +110,7 @@ export default function TrustSection() {
         >
           <div className="grid grid-cols-2 lg:flex lg:flex-row lg:justify-between items-center lg:items-start gap-10 lg:gap-8">
             {STATS_LIST.map((stat) => (
-              <StatCounter key={stat.label} value={stat.value} label={stat.label} />
+              <Stat key={stat.label} value={stat.value} label={stat.label} />
             ))}
           </div>
         </motion.div>

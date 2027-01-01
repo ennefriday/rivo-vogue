@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { motion, useScroll, useTransform, useInView, useAnimation } from 'framer-motion';
+import { m as motion, useScroll, useTransform, useInView, useAnimation } from 'framer-motion';
 import { PROCESS_STEPS } from '@/lib/homeData';
 import { coutureEase } from '@/lib/animations';
 
@@ -254,7 +254,7 @@ export function HowWeWork({ steps = PROCESS_STEPS }: { steps?: { step: string; t
                   <h3 className="font-serif text-xl font-light mb-2 text-brand-ivory">
                     {step.title}
                   </h3>
-                  <p className="font-sans text-sm text-brand-ivory/60 font-light leading-relaxed">
+                  <p className="font-sans text-sm text-brand-ivory/70 font-light leading-relaxed">
                     {step.description}
                   </p>
                 </div>
@@ -299,7 +299,7 @@ export function HowWeWork({ steps = PROCESS_STEPS }: { steps?: { step: string; t
                   <h3 className="font-serif text-xl font-light mb-2 text-brand-ivory">
                     {step.title}
                   </h3>
-                  <p className="font-sans text-sm text-brand-ivory/60 font-light leading-relaxed">
+                  <p className="font-sans text-sm text-brand-ivory/70 font-light leading-relaxed">
                     {step.description}
                   </p>
                 </motion.div>

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence, useMotionValueEvent, useScroll } from 'framer-motion';
+import { m as motion, AnimatePresence, useMotionValueEvent, useScroll } from 'framer-motion';
 import {
   ChevronDown,
   ArrowUpRight,
@@ -182,12 +182,12 @@ export default function Navbar() {
                       onClick={() => setIsServicesOpen((v) => !v)}
                       aria-expanded={isServicesOpen}
                       aria-haspopup="true"
-                      className={`group/link relative flex items-center gap-1.5 py-1 text-[11px] tracking-[0.25em] uppercase font-sans font-medium transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brand-gold rounded-sm ${
+                      className={`group/link relative flex items-center gap-1.5 py-1 text-xs tracking-[0.25em] uppercase font-sans font-medium transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brand-gold rounded-sm ${
                         active || isServicesOpen ? 'text-brand-gold' : 'text-brand-ivory/90 hover:text-brand-gold'
                       }`}
                     >
                       <span>{link.label}</span>
-                      <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${isServicesOpen ? 'rotate-180 text-brand-pink' : 'text-brand-gold/50'}`} aria-hidden="true" />
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${isServicesOpen ? 'rotate-180 text-brand-pink' : 'text-brand-gold/80'}`} aria-hidden="true" />
                       {/* Animated underline */}
                       <span className={`absolute -bottom-1 left-0 h-[1.5px] bg-brand-gold transition-all duration-500 ease-out ${
                         active || isServicesOpen ? 'w-full' : 'w-0 group-hover/link:w-full'
@@ -213,13 +213,13 @@ export default function Navbar() {
                             <div className="relative z-10">
                               {/* Header strip */}
                               <div className="px-8 pt-6 pb-4 flex items-center justify-between border-b border-brand-gold/15">
-                                <span className="text-[10px] font-sans tracking-[0.35em] uppercase text-brand-gold font-medium">
+                                <span className="text-xs font-sans tracking-[0.2em] uppercase text-brand-gold font-medium">
                                   7 Signature Offerings
                                 </span>
                                 <Link
                                   href="/services"
                                   onClick={() => setIsServicesOpen(false)}
-                                  className="group/all text-[10px] font-sans tracking-[0.25em] uppercase text-brand-ivory/60 hover:text-brand-gold flex items-center gap-1.5 transition-colors"
+                                  className="group/all text-xs font-sans tracking-[0.25em] uppercase text-brand-ivory/70 hover:text-brand-gold flex items-center gap-1.5 transition-colors"
                                 >
                                   <span>View all services</span>
                                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/all:translate-x-0.5 group-hover/all:-translate-y-0.5" />
@@ -235,14 +235,14 @@ export default function Navbar() {
                                     onClick={() => setIsServicesOpen(false)}
                                     className="group/item flex items-start gap-4 px-8 py-5 bg-transparent hover:bg-brand-gold/[0.08] backdrop-blur-sm transition-colors duration-300"
                                   >
-                                    <span className="font-serif text-[13px] text-brand-gold/50 group-hover/item:text-brand-gold transition-colors mt-0.5 tabular-nums">
+                                    <span className="font-serif text-[13px] text-brand-gold/80 group-hover/item:text-brand-gold transition-colors mt-0.5 tabular-nums">
                                       {String(idx + 1).padStart(2, '0')}
                                     </span>
                                     <div className="flex-1 min-w-0">
                                       <span className="block font-serif text-[14.5px] text-brand-ivory/90 group-hover/item:text-brand-gold transition-colors leading-snug">
                                         {s.title}
                                       </span>
-                                      <span className="block text-[11px] text-brand-ivory/50 mt-1.5 line-clamp-2 font-light leading-relaxed">
+                                      <span className="block text-xs text-brand-ivory/70 mt-1.5 line-clamp-2 font-light leading-relaxed">
                                         {s.shortDescription}
                                       </span>
                                     </div>
@@ -252,11 +252,11 @@ export default function Navbar() {
                               
                               {/* Footer strip */}
                               <div className="px-8 py-4 border-t border-brand-gold/15 flex items-center justify-between bg-brand-charcoal/40 backdrop-blur-md">
-                                <span className="text-[11px] italic font-serif text-brand-ivory/50">Bespoke luxury, rooted in Ughelli</span>
+                                <span className="text-xs italic font-serif text-brand-ivory/70">Bespoke luxury, rooted in Ughelli</span>
                                 <Link
                                   href="/contact"
                                   onClick={() => setIsServicesOpen(false)}
-                                  className="group/cta text-[10px] font-sans tracking-[0.2em] uppercase text-brand-gold font-medium flex items-center gap-1.5 hover:text-brand-ivory transition-colors"
+                                  className="group/cta text-xs font-sans tracking-[0.2em] uppercase text-brand-gold font-medium flex items-center gap-1.5 hover:text-brand-ivory transition-colors"
                                 >
                                   <span>Book a Consultation</span>
                                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5 text-brand-pink" />
@@ -275,7 +275,7 @@ export default function Navbar() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  className={`group/link relative py-1 text-[11px] tracking-[0.25em] uppercase font-sans font-medium transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brand-gold rounded-sm ${
+                  className={`group/link relative py-1 text-xs tracking-[0.25em] uppercase font-sans font-medium transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-brand-gold rounded-sm ${
                     active ? 'text-brand-gold' : 'text-brand-ivory/90 hover:text-brand-gold'
                   }`}
                 >
@@ -292,7 +292,7 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             <Link
               href="/contact"
-              className="hidden sm:inline-flex items-center gap-2 border border-brand-gold/30 text-brand-ivory font-sans font-semibold text-[10px] tracking-[0.2em] uppercase px-7 py-3 rounded-full transition-all duration-300 hover:border-brand-gold hover:text-brand-gold active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-charcoal"
+              className="hidden sm:inline-flex items-center gap-2 border border-brand-gold/30 text-brand-ivory font-sans font-semibold text-xs tracking-[0.2em] uppercase px-7 py-3 rounded-full transition-all duration-300 hover:border-brand-gold hover:text-brand-gold active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-charcoal"
             >
               Book Fitting
             </Link>
@@ -451,7 +451,7 @@ export default function Navbar() {
                           onClick={() => setIsMobileMenuOpen(false)}
                           className="flex items-baseline gap-5 group"
                         >
-                          <span className="font-mono text-[12px] text-brand-gold/50 tabular-nums group-hover:text-brand-pink transition-colors">
+                          <span className="font-mono text-[12px] text-brand-gold/80 tabular-nums group-hover:text-brand-pink transition-colors">
                             {String(idx + 1).padStart(2, '0')}
                           </span>
                           <span className="font-serif text-[clamp(2rem,6vw,2.75rem)] font-light text-brand-ivory group-hover:text-brand-gold transition-colors leading-none tracking-tight">
@@ -473,7 +473,7 @@ export default function Navbar() {
               >
                 <div className="h-px w-full bg-gradient-to-r from-brand-gold/30 via-brand-gold/15 to-transparent" />
 
-                <div className="flex items-center gap-2.5 text-[11px] font-sans tracking-[0.35em] uppercase text-brand-gold/80">
+                <div className="flex items-center gap-2.5 text-xs font-sans tracking-[0.2em] uppercase text-brand-gold/80">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>Ughelli · Delta State · Nigeria</span>
                 </div>
@@ -483,9 +483,9 @@ export default function Navbar() {
                     href="https://wa.me/2347088835025?text=Hello%20Rivo%20Vogue,%20I%20would%20like%20to%20book%20an%20appointment"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-3 bg-brand-gold text-brand-charcoal font-sans font-semibold text-[11px] tracking-[0.2em] uppercase py-4 rounded-full hover:bg-brand-ivory transition-colors shadow-lg shadow-brand-gold/20"
+                    className="w-full inline-flex items-center justify-center gap-3 bg-brand-gold text-brand-charcoal font-sans font-semibold text-xs tracking-[0.2em] uppercase py-4 rounded-full hover:bg-brand-ivory transition-colors shadow-lg shadow-brand-gold/20"
                   >
-                    <MessageCircle className="w-4 h-4 text-brand-pink" />
+                    <MessageCircle className="w-4 h-4" />
                     Book via WhatsApp
                   </a>
                 </div>

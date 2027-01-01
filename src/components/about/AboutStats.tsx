@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from 'react';
-import { motion, useSpring, useTransform, useInView } from 'framer-motion';
+import { m as motion, useSpring, useTransform, useInView } from 'framer-motion';
 import { statsData } from '@/lib/aboutData';
 
 // Reusable animated counter component
@@ -15,7 +15,7 @@ function AnimatedCounter({ value, suffix }: { value: number; suffix: string }) {
     mass: 1
   });
 
-  const display = useTransform(spring, (current) => Math.floor(current));
+  const display = useTransform(spring, (current) => Math.round(current));
 
   useEffect(() => {
     if (inView) {
@@ -44,7 +44,7 @@ export function AboutStats() {
           {statsData.map((stat) => (
             <div key={stat.id} className="pt-8 md:pt-0 flex flex-col items-center justify-center">
               <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-              <p className="font-sans text-brand-ivory/60 uppercase tracking-widest text-sm mt-4 font-medium">
+              <p className="font-sans text-brand-ivory/70 uppercase tracking-widest text-sm mt-4 font-medium">
                 {stat.label}
               </p>
             </div>

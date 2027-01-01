@@ -9,6 +9,8 @@ import ScrollThemeTransition from '@/components/home/ScrollThemeTransition';
 import PortfolioSection from '@/components/home/PortfolioSection';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import FinalCtaSection from '@/components/home/FinalCtaSection';
+import { STORE_SHOWCASE_SLUGS } from '@/lib/homeData';
+import { getProductBySlug } from '@/lib/storeData';
 
 export const metadata: Metadata = {
   title: 'Rivo Vogue | Luxury Bridal Gown Rentals, Bespoke Tailoring & Fashion Academy in Ughelli, Delta State',
@@ -17,6 +19,8 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const showcase = STORE_SHOWCASE_SLUGS.flatMap((slug) => getProductBySlug(slug) ?? []);
+
   return (
     <main className="w-full bg-brand-charcoal text-brand-ivory selection:bg-brand-gold/30 selection:text-brand-ivory">
       {/* 1. Hero Section: Value Proposition & Brand Statement */}
@@ -29,7 +33,7 @@ export default function HomePage() {
       <ServicesSection />
 
       {/* 4. Store Teaser: Curated Accessories & Scent Carousel */}
-      <StoreTeaserSection />
+      <StoreTeaserSection products={showcase} />
 
       {/* 5–6. Scroll-Driven Light Theme Crossfade Zone */}
       <ScrollThemeTransition>

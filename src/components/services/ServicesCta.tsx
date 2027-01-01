@@ -1,38 +1,14 @@
 "use client";
 
-import { useRef } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { motion, useInView } from 'framer-motion';
+import CtaBackground from '@/components/ui/CtaBackground';
+import { m as motion } from 'framer-motion';
 import { coutureEase } from '@/lib/animations';
 
 export function ServicesCta() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "200px" });
-
   return (
-    <section ref={ref} className="flex py-20 md:py-24 px-6 lg:px-12 text-brand-charcoal text-center flex-col items-center justify-center relative overflow-hidden bg-brand-pink/20">
-      {/* Strict lazy-loaded background */}
-      {isInView && (
-        <>
-          <Image 
-            src="/animatemobile.webp"
-            alt="Animated Background"
-            fill
-            className="block md:hidden object-cover z-0 opacity-80"
-            sizes="100vw"
-            quality={70}
-          />
-          <Image 
-            src="/animatedbackground.webp"
-            alt="Animated Background"
-            fill
-            className="hidden md:block object-cover z-0 opacity-80"
-            sizes="100vw"
-            quality={70}
-          />
-        </>
-      )}
+    <section className="flex py-20 md:py-24 px-6 lg:px-12 text-brand-charcoal text-center flex-col items-center justify-center relative overflow-hidden bg-brand-pink/20">
+      <CtaBackground />
 
       <motion.div
         initial={{ opacity: 0, y: 30 }}

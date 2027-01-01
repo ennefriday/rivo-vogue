@@ -1,40 +1,16 @@
 'use client';
 
-import React, { useRef } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { motion, useInView } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { MessageCircle, Calendar, ArrowUpRight, Sparkles, MapPin } from 'lucide-react';
 import { coutureEase } from '@/lib/animations';
+import CtaBackground from '@/components/ui/CtaBackground';
 
 export default function FinalCtaSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "200px" });
-
   return (
     <div className="w-full">
-      <section ref={ref} className="flex py-20 md:py-24 px-6 lg:px-12 text-brand-charcoal text-center flex-col items-center justify-center relative overflow-hidden bg-brand-pink/20">
-        {/* Strict lazy-loaded background */}
-        {isInView && (
-          <>
-            <Image 
-              src="/animatemobile.webp"
-              alt="Animated Background"
-              fill
-              className="block md:hidden object-cover z-0 opacity-80"
-              sizes="100vw"
-              quality={70}
-            />
-            <Image 
-              src="/animatedbackground.webp"
-              alt="Animated Background"
-              fill
-              className="hidden md:block object-cover z-0 opacity-80"
-              sizes="100vw"
-              quality={70}
-            />
-          </>
-        )}
+      <section className="flex py-20 md:py-24 px-6 lg:px-12 text-brand-charcoal text-center flex-col items-center justify-center relative overflow-hidden bg-brand-pink/20">
+        <CtaBackground />
 
         <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
           
@@ -47,7 +23,7 @@ export default function FinalCtaSection() {
             className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/30 border border-brand-charcoal/20 md:backdrop-blur-xl mb-8"
           >
             <Sparkles className="w-4 h-4 text-brand-charcoal" />
-            <span className="font-sans text-[11px] uppercase tracking-[0.3em] text-brand-charcoal font-medium">
+            <span className="font-sans text-xs uppercase tracking-[0.2em] text-brand-charcoal font-medium">
               Private Salon & Fashion House
             </span>
           </motion.div>

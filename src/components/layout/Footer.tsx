@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import {
   MessageCircle,
   Phone,
@@ -53,7 +53,7 @@ const QUICK_LINKS = [
   { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Store', href: '/store' },
-  { label: 'Academy', href: '/academy' },
+  { label: 'Academy', href: '/services/fashion-academy' },
   { label: 'Contact', href: '/contact' },
 ];
 
@@ -68,7 +68,7 @@ export default function Footer() {
       {/* ─── Premium Glass Line ─── */}
       <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-brand-gold/20 to-transparent" aria-hidden="true" />
 
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 pt-24 pb-12">
+      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 pt-16 sm:pt-24 pb-28 md:pb-12">
         
         {/* ━━━━━━━━━━━━━━━ TOP SECTION: BRAND & GRID ━━━━━━━━━━━━━━━ */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 pb-20 border-b border-brand-ivory/5">
@@ -91,7 +91,7 @@ export default function Footer() {
                   Bridals and Stitches
                 </span>
               </Link>
-              <p className="mt-8 text-[14px] text-brand-ivory/60 font-light leading-relaxed max-w-sm">
+              <p className="mt-8 text-[14px] text-brand-ivory/70 font-light leading-relaxed max-w-sm">
                 Elevating elegance through timeless bridal couture and master bespoke tailoring. Handcrafting unforgettable silhouettes for discerning women.
               </p>
             </div>
@@ -106,7 +106,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="group flex h-10 w-10 items-center justify-center rounded-full bg-brand-ivory/5 border border-brand-ivory/10 text-brand-ivory/60 hover:bg-brand-gold hover:text-brand-charcoal hover:border-brand-gold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+                    className="group flex h-12 w-12 items-center justify-center rounded-full bg-brand-ivory/5 border border-brand-ivory/10 text-brand-ivory/70 hover:bg-brand-gold hover:text-brand-charcoal hover:border-brand-gold transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
                   >
                     <Icon className="w-[18px] h-[18px] transition-transform duration-300 group-hover:scale-110" />
                   </a>
@@ -125,15 +125,15 @@ export default function Footer() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease: coutureEase, delay: 0.1 }}
             >
-              <h4 className="text-[11px] font-sans tracking-[0.25em] uppercase text-brand-gold font-medium mb-6">
+              <h4 className="text-xs font-sans tracking-[0.25em] uppercase text-brand-gold font-medium mb-6">
                 Navigation
               </h4>
-              <ul className="space-y-4">
+              <ul className="space-y-1">
                 {QUICK_LINKS.map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className="group inline-flex items-center gap-2 text-[13px] font-light text-brand-ivory/60 hover:text-brand-ivory transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded-sm"
+                      className="group inline-flex items-center gap-2 min-h-11 md:min-h-9 text-[15px] font-light text-brand-ivory/70 hover:text-brand-ivory transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded-sm"
                     >
                       <span className="w-0 h-px bg-brand-gold group-hover:w-3 transition-all duration-300 ease-out" />
                       <span className="transform group-hover:translate-x-1 transition-transform duration-300 ease-out">
@@ -152,15 +152,15 @@ export default function Footer() {
               viewport={{ once: true }}
               transition={{ duration: 0.6, ease: coutureEase, delay: 0.2 }}
             >
-              <h4 className="text-[11px] font-sans tracking-[0.25em] uppercase text-brand-gold font-medium mb-6">
+              <h4 className="text-xs font-sans tracking-[0.25em] uppercase text-brand-gold font-medium mb-6">
                 Collections
               </h4>
-              <ul className="space-y-4">
+              <ul className="space-y-1">
                 {SERVICES_LIST.slice(0, 5).map((s) => (
                   <li key={s.slug}>
                     <Link
                       href={`/services/${s.slug}`}
-                      className="group inline-flex items-center gap-2 text-[13px] font-light text-brand-ivory/60 hover:text-brand-ivory transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded-sm"
+                      className="group inline-flex items-center gap-2 min-h-11 md:min-h-9 text-[15px] font-light text-brand-ivory/70 hover:text-brand-ivory transition-colors outline-none focus-visible:ring-2 focus-visible:ring-brand-gold rounded-sm"
                     >
                       <span className="w-0 h-px bg-brand-gold group-hover:w-3 transition-all duration-300 ease-out" />
                       <span className="transform group-hover:translate-x-1 transition-transform duration-300 ease-out line-clamp-1">
@@ -180,34 +180,34 @@ export default function Footer() {
               transition={{ duration: 0.6, ease: coutureEase, delay: 0.3 }}
               className="col-span-2 md:col-span-1"
             >
-              <h4 className="text-[11px] font-sans tracking-[0.25em] uppercase text-brand-gold font-medium mb-6">
+              <h4 className="text-xs font-sans tracking-[0.25em] uppercase text-brand-gold font-medium mb-6">
                 Fashion House
               </h4>
-              <ul className="space-y-5 text-[13px] text-brand-ivory/60 font-light">
+              <ul className="space-y-5 text-[15px] text-brand-ivory/70 font-light">
                 <li className="flex items-start gap-3 group">
-                  <MapPin className="w-4 h-4 text-brand-gold/60 mt-0.5 group-hover:text-brand-gold transition-colors" />
+                  <MapPin className="w-4 h-4 text-brand-gold/80 mt-0.5 group-hover:text-brand-gold transition-colors" />
                   <div className="flex flex-col gap-1">
                     <span className="text-brand-ivory/90 font-medium">109 Upper Afiesere Rd,</span>
                     <span>Ughelli 333105, Delta</span>
                   </div>
                 </li>
                 <li className="flex items-center gap-3 group">
-                  <Phone className="w-4 h-4 text-brand-gold/60 group-hover:text-brand-gold transition-colors" />
+                  <Phone className="w-4 h-4 text-brand-gold/80 group-hover:text-brand-gold transition-colors" />
                   <a href="tel:07088835025" className="hover:text-brand-gold transition-colors outline-none focus-visible:underline">
                     0708 883 5025
                   </a>
                 </li>
                 <li className="flex items-center gap-3 group">
-                  <Mail className="w-4 h-4 text-brand-gold/60 group-hover:text-brand-gold transition-colors" />
+                  <Mail className="w-4 h-4 text-brand-gold/80 group-hover:text-brand-gold transition-colors" />
                   <a href="mailto:concierge@rivovogue.com" className="hover:text-brand-gold transition-colors outline-none focus-visible:underline">
                     concierge@rivovogue.com
                   </a>
                 </li>
                 <li className="flex items-start gap-3 group pt-2">
-                  <Clock className="w-4 h-4 text-brand-gold/60 mt-0.5 group-hover:text-brand-gold transition-colors" />
+                  <Clock className="w-4 h-4 text-brand-gold/80 mt-0.5 group-hover:text-brand-gold transition-colors" />
                   <div className="flex flex-col gap-1">
                     <span>Mon – Sat: 9 AM – 6 PM</span>
-                    <span className="text-[11px] text-brand-ivory/40">Sunday by Appointment</span>
+                    <span className="text-xs text-brand-ivory/65">Sunday by Appointment</span>
                   </div>
                 </li>
               </ul>
@@ -229,20 +229,11 @@ export default function Footer() {
         </motion.div>
 
         {/* ━━━━━━━━━━━━━━━ BOTTOM BAR ━━━━━━━━━━━━━━━ */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-brand-ivory/5 text-[12px] text-brand-ivory/40 font-light">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-brand-ivory/5 text-[12px] text-brand-ivory/65 font-light">
           <p className="flex items-center gap-1.5">
             <span>&copy; {new Date().getFullYear()} Rivo Vogue.</span>
             <span className="hidden sm:inline">All rights reserved.</span>
           </p>
-          
-          <div className="flex items-center gap-4 sm:gap-6">
-            <Link href="#" className="hover:text-brand-gold transition-colors outline-none focus-visible:underline">
-              Privacy Policy
-            </Link>
-            <Link href="#" className="hover:text-brand-gold transition-colors outline-none focus-visible:underline">
-              Terms of Service
-            </Link>
-          </div>
         </div>
 
       </div>

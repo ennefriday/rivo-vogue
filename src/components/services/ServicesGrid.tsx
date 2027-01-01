@@ -1,7 +1,8 @@
 "use client";
 
+import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { servicesList } from '@/lib/servicesData';
 import { coutureEase } from '@/lib/animations';
 
@@ -29,10 +30,12 @@ export function ServicesGrid() {
                     transition={{ duration: 0.8, ease: coutureEase }}
                     className="w-full h-full"
                   >
-                    <img 
+                    <Image
+                      fill
+                      sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                       src={service.coverImage} 
                       alt={service.title} 
-                      className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
+                      className="object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
                     />
                   </motion.div>
                   {/* Pink overlay on hover */}

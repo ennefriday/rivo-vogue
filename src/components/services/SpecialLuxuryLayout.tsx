@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Sparkles } from 'lucide-react';
@@ -12,7 +12,7 @@ export function SpecialLuxuryLayout({ service }: { service: Service }) {
       {/* Hero Section */}
       <div className="relative w-full h-[90vh] flex items-center justify-center overflow-hidden">
         <motion.div
-          initial={{ scale: 1.1, opacity: 0 }}
+          initial={false}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.5, ease: 'easeOut' }}
           className="absolute inset-0 z-0"
@@ -22,17 +22,18 @@ export function SpecialLuxuryLayout({ service }: { service: Service }) {
             alt={service.title}
             fill
             className="object-cover object-center opacity-70"
-            priority
+            preload
+            sizes="100vw"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-charcoal/60 to-brand-charcoal" />
         </motion.div>
         
         <div className="relative z-10 flex flex-col items-center text-center px-6 mt-20 max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.5, ease: 'easeOut' }}
-            className="flex items-center gap-2 text-brand-gold/80 mb-6 uppercase tracking-[0.3em] text-sm font-medium"
+            className="flex items-center gap-2 text-brand-gold/80 mb-6 uppercase tracking-[0.2em] text-sm font-medium"
           >
             <Sparkles className="w-4 h-4" />
             <span>Exclusive Collection</span>
@@ -40,16 +41,16 @@ export function SpecialLuxuryLayout({ service }: { service: Service }) {
           </motion.div>
           
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.7, ease: 'easeOut' }}
-            className="text-5xl md:text-7xl lg:text-8xl font-light tracking-tight mb-8 font-serif"
+            className="hero-rise text-5xl md:text-7xl lg:text-8xl font-light tracking-tight mb-8 font-serif"
           >
             {service.title}
           </motion.h1>
           
           <motion.p
-            initial={{ opacity: 0 }}
+            initial={false}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1 }}
             className="text-lg md:text-xl text-brand-ivory/80 max-w-2xl font-light leading-relaxed"
@@ -81,7 +82,7 @@ export function SpecialLuxuryLayout({ service }: { service: Service }) {
                   <span className="text-xl font-medium tracking-wide">{pkg.name}</span>
                   <span className="text-brand-gold font-light">{pkg.price}</span>
                   {pkg.features && (
-                     <p className="text-sm text-brand-ivory/50 mt-1">{pkg.features.join(' • ')}</p>
+                     <p className="text-sm text-brand-ivory/70 mt-1">{pkg.features.join(' • ')}</p>
                   )}
                 </div>
               ))}
@@ -110,7 +111,7 @@ export function SpecialLuxuryLayout({ service }: { service: Service }) {
       {service.process && service.process.length > 0 && (
         <div className="max-w-7xl mx-auto px-6 py-24 border-t border-brand-ivory/10">
            <div className="text-center mb-20">
-             <h3 className="text-sm uppercase tracking-[0.3em] text-brand-ivory/50 mb-4">The Experience</h3>
+             <h3 className="text-sm uppercase tracking-[0.2em] text-brand-ivory/70 mb-4">The Experience</h3>
              <p className="text-4xl md:text-5xl font-light font-serif">A Seamless Journey</p>
            </div>
            
@@ -126,7 +127,7 @@ export function SpecialLuxuryLayout({ service }: { service: Service }) {
                 >
                    <span className="text-5xl font-light text-brand-ivory/10 block mb-8 group-hover:text-brand-gold/30 transition-colors duration-500">{step.step}</span>
                    <h4 className="text-xl font-medium mb-4 text-brand-ivory">{step.title}</h4>
-                   <p className="text-brand-ivory/60 text-sm leading-relaxed">{step.description}</p>
+                   <p className="text-brand-ivory/70 text-sm leading-relaxed">{step.description}</p>
                 </motion.div>
              ))}
            </div>

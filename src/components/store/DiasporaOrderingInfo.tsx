@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from 'framer-motion';
+import Image from 'next/image';
+import { m as motion } from 'framer-motion';
 import { Globe2, Package, HeadphonesIcon } from 'lucide-react';
 import { coutureEase } from '@/lib/animations';
 
@@ -22,7 +23,7 @@ export function DiasporaOrderingInfo() {
         >
           <div className="flex items-center gap-3 mb-6">
             <span className="h-px w-8 bg-brand-gold/50"></span>
-            <span className="text-[10px] font-sans tracking-[0.4em] uppercase text-brand-gold font-medium">
+            <span className="text-xs font-sans tracking-[0.2em] uppercase text-brand-gold font-medium">
               Global Access
             </span>
           </div>
@@ -42,7 +43,7 @@ export function DiasporaOrderingInfo() {
               </div>
               <div>
                 <h4 className="font-serif text-lg text-brand-ivory mb-1">1. Virtual Consultation</h4>
-                <p className="text-sm text-brand-ivory/60 font-light">Discuss your needs, style, and timeline directly with our team via WhatsApp or Zoom.</p>
+                <p className="text-sm text-brand-ivory/70 font-light">Discuss your needs, style, and timeline directly with our team via WhatsApp or Zoom.</p>
               </div>
             </div>
 
@@ -52,7 +53,7 @@ export function DiasporaOrderingInfo() {
               </div>
               <div>
                 <h4 className="font-serif text-lg text-brand-ivory mb-1">2. Guided Measurements</h4>
-                <p className="text-sm text-brand-ivory/60 font-light">For bespoke items, we provide detailed video guides to help you take precise measurements at home.</p>
+                <p className="text-sm text-brand-ivory/70 font-light">For bespoke items, we provide detailed video guides to help you take precise measurements at home.</p>
               </div>
             </div>
 
@@ -62,7 +63,7 @@ export function DiasporaOrderingInfo() {
               </div>
               <div>
                 <h4 className="font-serif text-lg text-brand-ivory mb-1">3. International Delivery</h4>
-                <p className="text-sm text-brand-ivory/60 font-light">We ship securely via DHL Express, providing full tracking until your luxury item arrives at your doorstep.</p>
+                <p className="text-sm text-brand-ivory/70 font-light">We ship securely via DHL Express, providing full tracking until your luxury item arrives at your doorstep.</p>
               </div>
             </div>
           </div>
@@ -76,10 +77,12 @@ export function DiasporaOrderingInfo() {
           transition={{ duration: 1.2, ease: coutureEase }}
           className="relative aspect-[3/4] rounded-2xl overflow-hidden"
         >
-          <img 
-            src="/images/diaspora-shipping.jpg" 
-            alt="International Shipping packaging" 
-            className="w-full h-full object-cover grayscale-[20%]"
+          <Image
+            fill
+            sizes="(max-width: 1023px) 100vw, 50vw"
+            src="/about/finished.webp" 
+            alt="Finished gowns on display in a fitting room" 
+            className="object-cover grayscale-[20%]"
           />
           <div className="absolute inset-0 bg-brand-charcoal/20 mix-blend-multiply"></div>
           
@@ -87,7 +90,7 @@ export function DiasporaOrderingInfo() {
             <p className="font-serif italic text-brand-gold text-lg text-center">
               "My bespoke dress arrived in London flawlessly packaged and fit perfectly. Unmatched service."
             </p>
-            <span className="block text-center text-[10px] uppercase tracking-widest text-brand-ivory/50 mt-4">
+            <span className="block text-center text-xs uppercase tracking-widest text-brand-ivory/70 mt-4">
               — Sarah T. (London, UK)
             </span>
           </div>

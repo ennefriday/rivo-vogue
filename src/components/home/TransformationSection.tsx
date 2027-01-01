@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useEffect, useState } from 'react';
-import { motion, useScroll, useTransform, useInView, useAnimation } from 'framer-motion';
+import { m as motion, useScroll, useTransform, useInView, useAnimation } from 'framer-motion';
 import { PROCESS_STEPS } from '@/lib/homeData';
 import { coutureEase } from '@/lib/animations';
 import { GownBadgeIcon } from '@/components/icons/GownBadgeIcon';
@@ -92,11 +92,11 @@ export default function TransformationSection() {
   const fillHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   return (
-    <section className="relative py-28 sm:py-36 px-6 sm:px-8 lg:px-12 overflow-hidden">
+    <section className="relative py-16 sm:py-28 px-6 sm:px-8 lg:px-12 overflow-hidden">
       <div className="max-w-[1400px] mx-auto relative z-10">
         
         {/* Header - Left Aligned */}
-        <div className="max-w-2xl mb-20">
+        <div className="max-w-2xl mb-10 sm:mb-16">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -105,7 +105,7 @@ export default function TransformationSection() {
             className="inline-flex items-center gap-3 mb-4"
           >
             <GownBadgeIcon className="w-3.5 h-3.5 text-[#A64D6A]" />
-            <span className="font-sans text-[11px] uppercase tracking-[0.3em] text-[#A64D6A] font-medium">
+            <span className="font-sans text-xs uppercase tracking-[0.2em] text-[#A64D6A] font-medium">
               The Journey
             </span>
           </motion.div>
@@ -143,7 +143,7 @@ export default function TransformationSection() {
             className="hidden lg:block absolute top-7 left-0 right-0 h-[1px] bg-[#A64D6A] origin-left" 
           />
 
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-8 justify-between">
+          <div className="flex flex-col lg:flex-row gap-8 justify-between">
             {PROCESS_STEPS.map((step, index) => (
               <motion.div 
                 key={step.step} 

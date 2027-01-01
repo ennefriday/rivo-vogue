@@ -7,18 +7,6 @@ export interface AudienceItem {
   imageSrc: string;
 }
 
-export interface StoreItem {
-  id: string;
-  name: string;
-  category: 'Dresses' | 'Bags' | 'Shoes' | 'Perfumes' | 'Accessories';
-  price: string;
-  originalPrice?: string;
-  description: string;
-  imageSrc: string;
-  hoverImageSrc?: string;
-  isNew?: boolean;
-}
-
 export interface TransformationPillar {
   number: string;
   title: string;
@@ -51,6 +39,7 @@ export interface PortfolioItem {
   mediaSrc: string;
   aspectRatio: 'portrait' | 'landscape' | 'square';
   caption: string;
+  posterSrc?: string;
 }
 
 export interface TestimonialItem {
@@ -121,91 +110,16 @@ export const AUDIENCE_LIST: AudienceItem[] = [
 /* ─────────────────────────────────────────────────────────────
  * STORE SHOWCASE (Curated Items)
  * ───────────────────────────────────────────────────────────── */
-export const STORE_SHOWCASE: StoreItem[] = [
-  {
-    id: 'regal-emerald-gown',
-    name: 'Regal Emerald Velvet Gown',
-    category: 'Dresses',
-    price: '₦250,000',
-    description: 'Breathtaking evening gown featuring architectural off-shoulder neckline and rich velvet.',
-    imageSrc: '/store/dress/dress1.1.webp',
-    hoverImageSrc: '/store/dress/dress1.2.webp',
-    isNew: true,
-  },
-  {
-    id: 'ivory-bridal-satin',
-    name: 'Ivory Duchess Satin Bridal Dress',
-    category: 'Dresses',
-    price: '₦450,000',
-    originalPrice: '₦550,000',
-    description: 'Sculpted mermaid silhouette in heavyweight duchess satin with exquisite detailing.',
-    imageSrc: '/store/dress/dress2.1.webp',
-    hoverImageSrc: '/store/dress/dress2.2.webp',
-  },
-  {
-    id: 'champagne-lace-asoebi',
-    name: 'Champagne Lace Asoebi Dress',
-    category: 'Dresses',
-    price: '₦180,000',
-    description: 'Hand-beaded lace dress with intricate detailing and train for grand occasions.',
-    imageSrc: '/store/dress/dress3.1.webp',
-    hoverImageSrc: '/store/dress/dress3.2.webp',
-    isNew: true,
-  },
-  {
-    id: 'oud-imperiale',
-    name: 'Oud Impériale Extrait de Parfum',
-    category: 'Perfumes',
-    price: '₦95,000',
-    description: 'A heady fusion of royal amber, smoky Cambodian oud, and velvety Bulgarian damask rose.',
-    imageSrc: '/store/perfume/per1.png',
-  },
-  {
-    id: 'floral-symphony',
-    name: 'Floral Symphony Eau de Parfum',
-    category: 'Perfumes',
-    price: '₦75,000',
-    originalPrice: '₦85,000',
-    description: 'A delicate blend of jasmine, white peony, and warm vanilla musk for elegant wear.',
-    imageSrc: '/store/perfume/per3.png',
-    isNew: true,
-  },
-  {
-    id: 'luxury-bag-5',
-    name: 'Luxury Bag 5',
-    category: 'Bags',
-    price: '₦210,000',
-    description: 'An eye-catching luxury bag, beautifully presented.',
-    imageSrc: '/store/bag/bag_5.jpg',
-    hoverImageSrc: '/store/bag/bag_5.jpg',
-  },
-  {
-    id: 'luxury-bag-7',
-    name: 'Luxury Bag 7',
-    category: 'Bags',
-    price: '₦210,000',
-    description: 'An eye-catching luxury bag, beautifully presented.',
-    imageSrc: '/store/bag/bag_7.jpg',
-    hoverImageSrc: '/store/bag/bag_7.jpg',
-  },
-  {
-    id: 'luxury-shoe-4',
-    name: 'Luxury Shoe 4',
-    category: 'Shoes',
-    price: '₦180,000',
-    description: 'An elegant women\'s designer shoe.',
-    imageSrc: '/store/shoes/shoe_4.jpg',
-    hoverImageSrc: '/store/shoes/shoe_4.jpg',
-  },
-  {
-    id: 'luxury-shoe-5',
-    name: 'Luxury Shoe 5',
-    category: 'Shoes',
-    price: '₦180,000',
-    description: 'An elegant women\'s designer shoe.',
-    imageSrc: '/store/shoes/shoe_5.jpg',
-    hoverImageSrc: '/store/shoes/shoe_5.jpg',
-  }
+/** Slugs of store products featured on the home page. Names and prices come from storeData. */
+export const STORE_SHOWCASE_SLUGS = [
+  'regal-emerald-velvet-gown',
+  'ivory-duchess-satin',
+  'champagne-lace-asoebi',
+  'signature-scent-3',
+  'luxury-bag-5',
+  'luxury-bag-7',
+  'luxury-shoe-4',
+  'luxury-shoe-5',
 ];
 
 /* ─────────────────────────────────────────────────────────────
@@ -407,6 +321,7 @@ export const PORTFOLIO_VIDEOS: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'video',
     mediaSrc: 'https://res.cloudinary.com/dwrcqtkjc/video/upload/v1787923377/port1_fqm0h8.mp4',
+    posterSrc: '/media/portfolio-1-poster.webp',
     aspectRatio: 'portrait',
     caption: 'Hand-beaded cathedral gown featuring ivory Swarovski crystals and embroidered Chantilly lace overlay.',
   },
@@ -416,6 +331,7 @@ export const PORTFOLIO_VIDEOS: PortfolioItem[] = [
     category: 'Bespoke Couture',
     mediaType: 'video',
     mediaSrc: 'https://res.cloudinary.com/dwrcqtkjc/video/upload/v1787923934/port2_yoh7l2.mp4',
+    posterSrc: '/media/portfolio-2-poster.webp',
     aspectRatio: 'portrait',
     caption: 'Fluid silk georgette drape and structural corsetry in motion during bridal preview.',
   },

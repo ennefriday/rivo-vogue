@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from 'framer-motion';
+import Image from 'next/image';
+import { m as motion } from 'framer-motion';
 import { fadeUpVariant, coutureEase } from '@/lib/animations';
 import { aboutHeroData } from '@/lib/aboutData';
 
@@ -10,24 +11,20 @@ export function AboutHero() {
       {/* Background Image / Placeholder */}
       <motion.div 
         className="absolute inset-0 w-full h-full"
-        initial={{ scale: 1.1, opacity: 0 }}
+        initial={false}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1.5, ease: coutureEase }}
       >
         <div className="absolute inset-0 bg-brand-charcoal/60 z-10 mix-blend-multiply"></div>
-        {/* We use a standard div as a placeholder. The user will swap this with next/image */}
-        <div 
-          className="w-full h-full bg-brand-charcoal bg-cover bg-center"
-          style={{ backgroundImage: `url(${aboutHeroData.image})` }}
-        />
+        <Image src={aboutHeroData.image} alt="" fill preload sizes="100vw" className="object-cover" />
       </motion.div>
 
       {/* Content */}
       <div className="relative z-20 w-full max-w-7xl mx-auto px-6 lg:px-12 flex flex-col items-center text-center mt-20">
         <motion.h1 
-          className="font-serif text-4xl md:text-6xl lg:text-8xl text-brand-ivory font-light mb-6 tracking-tight"
+          className="hero-rise font-serif text-4xl md:text-6xl lg:text-8xl text-brand-ivory font-light mb-6 tracking-tight"
           variants={fadeUpVariant}
-          initial="hidden"
+          initial={false}
           animate="visible"
           transition={{ duration: 0.8, delay: 0.2, ease: coutureEase }}
         >
@@ -37,7 +34,7 @@ export function AboutHero() {
         <motion.p 
           className="font-sans text-lg md:text-xl lg:text-2xl text-brand-ivory/90 max-w-2xl font-light leading-relaxed"
           variants={fadeUpVariant}
-          initial="hidden"
+          initial={false}
           animate="visible"
           transition={{ duration: 0.8, delay: 0.4, ease: coutureEase }}
         >

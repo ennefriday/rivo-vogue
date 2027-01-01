@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from 'framer-motion';
+import Image from 'next/image';
+import { m as motion } from 'framer-motion';
 import { coutureEase } from '@/lib/animations';
 
 export function ContactHero() {
@@ -9,15 +10,12 @@ export function ContactHero() {
       {/* Background Image & Overlay */}
       <motion.div 
         className="absolute inset-0 w-full h-full"
-        initial={{ scale: 1.1, opacity: 0 }}
+        initial={false}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 1.5, ease: coutureEase }}
       >
         <div className="absolute inset-0 bg-brand-charcoal/70 z-10 mix-blend-multiply"></div>
-        <div 
-          className="w-full h-full bg-cover bg-center"
-          style={{ backgroundImage: `url(/contact_us.webp)` }}
-        />
+        <Image src="/contact_us.webp" alt="" fill preload sizes="100vw" className="object-cover" />
       </motion.div>
 
       {/* Decorative Elements */}
@@ -26,25 +24,25 @@ export function ContactHero() {
 
       <div className="max-w-[1400px] mx-auto relative z-20 flex flex-col items-center text-center">
         <motion.span
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: coutureEase }}
-          className="text-[10px] font-sans tracking-[0.4em] uppercase text-brand-gold font-medium mb-6 block"
+          className="text-xs font-sans tracking-[0.2em] uppercase text-brand-gold font-medium mb-6 block"
         >
           Let's Create Together
         </motion.span>
         
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: coutureEase, delay: 0.1 }}
-          className="font-serif text-[clamp(3rem,8vw,5.5rem)] font-light leading-[1] tracking-tight mb-8"
+          className="hero-rise font-serif text-[clamp(3rem,8vw,5.5rem)] font-light leading-[1] tracking-tight mb-8"
         >
           Contact the Fashion House
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: coutureEase, delay: 0.3 }}
           className="font-sans text-brand-ivory/70 font-light max-w-xl mx-auto leading-relaxed text-sm md:text-base"

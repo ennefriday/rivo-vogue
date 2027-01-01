@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Service } from '@/lib/servicesData';
 import { coutureEase } from '@/lib/animations';
 import { CheckCircle2, Send, ChevronDown, ChevronUp } from 'lucide-react';
@@ -43,16 +43,13 @@ export function AcademyLayout({ service }: AcademyLayoutProps) {
     <div className="bg-brand-ivory text-brand-charcoal min-h-screen">
       {/* Hero Section */}
       <section className="relative h-[70vh] md:h-[80vh] w-full flex items-center justify-center overflow-hidden">
-        <div 
-          className="absolute inset-0 w-full h-full bg-cover bg-center"
-          style={{ backgroundImage: `url(${service.coverImage})` }}
-        />
+        <Image src={service.coverImage} alt="" fill preload sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-brand-charcoal/70" />
         
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
           <motion.h1 
-            className="text-4xl md:text-7xl font-serif text-brand-ivory font-light mb-6 tracking-wide"
-            initial={{ opacity: 0, y: 30 }}
+            className="hero-rise text-4xl md:text-7xl font-serif text-brand-ivory font-light mb-6 tracking-wide"
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: coutureEase }}
           >
@@ -60,7 +57,7 @@ export function AcademyLayout({ service }: AcademyLayoutProps) {
           </motion.h1>
           <motion.p 
             className="text-lg md:text-2xl text-brand-ivory/80 font-sans max-w-3xl mx-auto font-light"
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.2, ease: coutureEase }}
           >
@@ -105,7 +102,8 @@ export function AcademyLayout({ service }: AcademyLayoutProps) {
             transition={{ duration: 0.8 }}
           >
             <Image 
-              src={service.galleryImages[0]?.src || '/placeholder-1.jpg'} 
+              src={service.galleryImages[0]?.src || service.coverImage}
+              sizes="(max-width: 1023px) 100vw, 50vw"
               alt={service.galleryImages[0]?.alt || 'Academy Masterclass'}
               fill
               className="object-cover rounded-sm shadow-2xl grayscale hover:grayscale-0 transition-all duration-700"
@@ -117,10 +115,7 @@ export function AcademyLayout({ service }: AcademyLayoutProps) {
       {/* Visual Break / Secondary Image */}
       {service.galleryImages[1] && (
         <section className="w-full h-[60vh] relative overflow-hidden">
-          <div 
-            className="absolute inset-0 w-full h-full bg-cover bg-center bg-fixed"
-            style={{ backgroundImage: `url(${service.galleryImages[1].src})` }}
-          />
+          <Image src={service.galleryImages[1].src} alt="" fill sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-brand-charcoal/40" />
           <div className="absolute inset-0 flex items-center justify-center text-center px-6">
             <h2 className="text-3xl md:text-5xl font-serif text-brand-ivory font-light max-w-4xl leading-tight">
@@ -150,7 +145,7 @@ export function AcademyLayout({ service }: AcademyLayoutProps) {
               </div>
               {openFaq === index && (
                 <motion.p 
-                  initial={{ opacity: 0, height: 0 }}
+                  initial={false}
                   animate={{ opacity: 1, height: 'auto' }}
                   className="mt-4 text-brand-charcoal/70 font-sans"
                 >
@@ -175,7 +170,7 @@ export function AcademyLayout({ service }: AcademyLayoutProps) {
           <form onSubmit={handleWhatsAppSubmit} className="space-y-6 bg-brand-ivory/5 p-8 md:p-12 border border-brand-ivory/10 shadow-2xl">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-sm font-medium tracking-wider uppercase text-brand-ivory/60">Full Name</label>
+                <label className="text-sm font-medium tracking-wider uppercase text-brand-ivory/70">Full Name</label>
                 <input 
                   type="text" 
                   name="name" 
@@ -187,7 +182,7 @@ export function AcademyLayout({ service }: AcademyLayoutProps) {
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium tracking-wider uppercase text-brand-ivory/60">Email Address</label>
+                <label className="text-sm font-medium tracking-wider uppercase text-brand-ivory/70">Email Address</label>
                 <input 
                   type="email" 
                   name="email" 
@@ -202,7 +197,7 @@ export function AcademyLayout({ service }: AcademyLayoutProps) {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-sm font-medium tracking-wider uppercase text-brand-ivory/60">Phone Number</label>
+                <label className="text-sm font-medium tracking-wider uppercase text-brand-ivory/70">Phone Number</label>
                 <input 
                   type="tel" 
                   name="phone" 
@@ -214,7 +209,7 @@ export function AcademyLayout({ service }: AcademyLayoutProps) {
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium tracking-wider uppercase text-brand-ivory/60">Preferred Course</label>
+                <label className="text-sm font-medium tracking-wider uppercase text-brand-ivory/70">Preferred Course</label>
                 <select 
                   name="course" 
                   value={formData.course}
@@ -229,7 +224,7 @@ export function AcademyLayout({ service }: AcademyLayoutProps) {
             </div>
 
             <div className="space-y-2 pb-6">
-              <label className="text-sm font-medium tracking-wider uppercase text-brand-ivory/60">Current Experience Level</label>
+              <label className="text-sm font-medium tracking-wider uppercase text-brand-ivory/70">Current Experience Level</label>
               <select 
                 name="experience" 
                 value={formData.experience}

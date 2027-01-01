@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from 'framer-motion';
+import Image from 'next/image';
+import { m as motion } from 'framer-motion';
 import { workshopGalleryData } from '@/lib/aboutData';
 import { coutureEase } from '@/lib/animations';
 
@@ -52,9 +53,12 @@ export function WorkshopGallery() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.8, delay: index * 0.1, ease: coutureEase }}
             >
-              <div 
-                className="absolute inset-0 w-full h-full bg-cover bg-center grayscale hover:grayscale-0 transition-all duration-1000 hover:scale-105"
-                style={{ backgroundImage: `url(${image.src})` }}
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="(max-width: 767px) 100vw, 50vw"
+                className="object-cover md:grayscale hover:grayscale-0 transition-all duration-1000 hover:scale-105"
               />
               {/* Desktop Overlay (Hover) */}
               <div className="hidden md:flex absolute inset-0 bg-gradient-to-t from-brand-charcoal/95 via-brand-charcoal/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-10 flex-col justify-end p-8">

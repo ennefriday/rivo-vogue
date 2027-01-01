@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { X, ChevronLeft, ChevronRight, ShoppingBag, CalendarClock } from 'lucide-react';
 import { coutureEase } from '@/lib/animations';
@@ -76,7 +76,7 @@ function GownCarousel({ collection, onSelectGown }: { collection: any, onSelectG
       <div className="px-6 lg:px-12 mb-8 md:mb-12 flex justify-between items-end">
         <div>
           <h3 className="text-3xl md:text-4xl font-serif font-light text-brand-gold mb-2">{collection.title}</h3>
-          <p className="text-brand-ivory/60 font-sans">{collection.description}</p>
+          <p className="text-brand-ivory/70 font-sans">{collection.description}</p>
         </div>
         
         {/* Desktop Navigation Buttons */}
@@ -119,6 +119,7 @@ function GownCarousel({ collection, onSelectGown }: { collection: any, onSelectG
                 src={gown.src} 
                 alt={gown.name}
                 fill
+                sizes="(max-width: 767px) 80vw, 33vw"
                 className="object-cover rounded-sm grayscale-0 md:grayscale md:group-hover:grayscale-0 transition-all duration-700"
               />
               
@@ -240,6 +241,7 @@ export function WeddingGownsShowcase() {
                   src={selectedGown.src} 
                   alt={selectedGown.name}
                   fill
+                  sizes="(max-width: 767px) 100vw, 50vw"
                   className="object-cover"
                 />
               </div>
@@ -253,11 +255,11 @@ export function WeddingGownsShowcase() {
                 
                 <div className="space-y-8 mb-12">
                   <div>
-                    <p className="text-brand-ivory/50 text-sm uppercase tracking-wider mb-2">Purchase Price</p>
+                    <p className="text-brand-ivory/70 text-sm uppercase tracking-wider mb-2">Purchase Price</p>
                     <p className="text-3xl font-light">{selectedGown.buyPrice}</p>
                   </div>
                   <div>
-                    <p className="text-brand-ivory/50 text-sm uppercase tracking-wider mb-2">Rental Price</p>
+                    <p className="text-brand-ivory/70 text-sm uppercase tracking-wider mb-2">Rental Price</p>
                     <p className="text-3xl font-light">{selectedGown.rentPrice}</p>
                   </div>
                 </div>

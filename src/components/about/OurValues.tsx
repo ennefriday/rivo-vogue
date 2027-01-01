@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { ourValuesData } from '@/lib/aboutData';
 import { fadeUpVariant, coutureEase } from '@/lib/animations';
 

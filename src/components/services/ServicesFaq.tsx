@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { globalServicesFaqs } from '@/lib/servicesData';
 import { coutureEase } from '@/lib/animations';
 import { Plus, Minus } from 'lucide-react';

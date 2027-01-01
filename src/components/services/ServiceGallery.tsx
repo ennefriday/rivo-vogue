@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, useMemo, useEffect } from 'react';
-import { useScroll, useTransform, motion, useInView, useSpring } from 'framer-motion';
+import { useScroll, useTransform, m as motion, useInView, useSpring } from 'framer-motion';
 import Image from 'next/image';
 import { Service } from '@/lib/servicesData';
 import { coutureEase } from '@/lib/animations';
@@ -87,7 +87,7 @@ function GalleryCard({
 
           {/* Hover CTA badge */}
           <div className="absolute inset-0 flex items-end justify-center pb-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 translate-y-3 group-hover:translate-y-0">
-            <span className="text-brand-gold uppercase tracking-[0.2em] text-[10px] font-sans font-medium border border-brand-gold/30 px-5 py-2 rounded-full backdrop-blur-md bg-brand-charcoal/50">
+            <span className="text-brand-gold uppercase tracking-[0.2em] text-xs font-sans font-medium border border-brand-gold/30 px-5 py-2 rounded-full backdrop-blur-md bg-brand-charcoal/50">
               View
             </span>
           </div>
@@ -183,7 +183,7 @@ export function ServiceGallery({ service }: { service: Service }) {
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 1, ease: coutureEase }}
           >
-            <span className="text-brand-pink uppercase tracking-[0.3em] text-[10px] font-sans font-medium mb-4 block">
+            <span className="text-brand-pink uppercase tracking-[0.2em] text-xs font-sans font-medium mb-4 block">
               Visual Story
             </span>
             <h2 className="font-serif text-[clamp(2.5rem,5vw,4rem)] font-light leading-tight">
@@ -196,7 +196,7 @@ export function ServiceGallery({ service }: { service: Service }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.8, delay: 0.15, ease: coutureEase }}
-            className="max-w-sm text-brand-ivory/60 font-light text-sm md:text-base leading-relaxed"
+            className="max-w-sm text-brand-ivory/70 font-light text-sm md:text-base leading-relaxed"
           >
             A glimpse into the artistry, precision, and beauty behind every piece we create.
           </motion.p>

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import Image from 'next/image';
+import { m as motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { coutureEase, fadeUpVariant } from '@/lib/animations';
 
@@ -20,10 +21,13 @@ export function ServicesHero() {
         style={{ y, opacity }}
         className="absolute inset-0 z-0 origin-center"
       >
-        <img 
+        <Image
+          fill
+          sizes="100vw"
+          preload
           src="/service.webp" 
           alt="Rivo Vogue Services" 
-          className="w-full h-full object-cover grayscale-[20%]"
+          className="object-cover grayscale-[20%]"
         />
         {/* Gradient overlays for contrast and luxury feel */}
         <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-brand-charcoal/40 to-transparent"></div>
@@ -33,25 +37,25 @@ export function ServicesHero() {
       <div className="relative z-10 text-center max-w-4xl mx-auto flex flex-col items-center">
         <motion.span 
           variants={fadeUpVariant}
-          initial="hidden"
+          initial={false}
           animate="visible"
-          className="text-brand-gold uppercase tracking-[0.3em] text-xs font-medium mb-6 block"
+          className="text-brand-gold uppercase tracking-[0.2em] text-xs font-medium mb-6 block"
         >
           Fashion House & Services
         </motion.span>
         
         <motion.h1 
-          initial={{ opacity: 0, y: 50 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: coutureEase, delay: 0.1 }}
-          className="font-serif text-5xl md:text-7xl lg:text-8xl font-light leading-[1.1] mb-8"
+          className="hero-rise font-serif text-5xl md:text-7xl lg:text-8xl font-light leading-[1.1] mb-8"
         >
           Crafting <span className="italic text-brand-pink/90">Elegance</span>,<br />
           One Stitch at a Time
         </motion.h1>
         
         <motion.p 
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: coutureEase, delay: 0.3 }}
           className="font-light text-brand-ivory/80 text-lg md:text-xl max-w-2xl"
@@ -62,12 +66,12 @@ export function ServicesHero() {
       
       {/* Scroll indicator */}
       <motion.div 
-        initial={{ opacity: 0 }}
+        initial={false}
         animate={{ opacity: 1 }}
         transition={{ delay: 1, duration: 1 }}
         className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center"
       >
-        <span className="text-[10px] uppercase tracking-widest text-brand-ivory/50 mb-3">Explore</span>
+        <span className="text-xs uppercase tracking-widest text-brand-ivory/70 mb-3">Explore</span>
         <div className="w-[1px] h-12 bg-brand-ivory/20 relative overflow-hidden">
           <motion.div 
             animate={{ y: ["-100%", "100%"] }}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { Plus, Minus } from 'lucide-react';
 
 const CONTACT_FAQS = [
@@ -30,7 +30,7 @@ export function ContactFaq() {
     <section className="py-24 px-6 lg:px-12 bg-brand-charcoal text-brand-ivory">
       <div className="max-w-[800px] mx-auto">
         <div className="text-center mb-16">
-          <span className="text-[10px] font-sans tracking-[0.3em] uppercase text-brand-gold font-medium mb-3 block">
+          <span className="text-xs font-sans tracking-[0.2em] uppercase text-brand-gold font-medium mb-3 block">
             Clear Answers
           </span>
           <h2 className="font-serif text-3xl md:text-4xl font-light">
@@ -72,7 +72,7 @@ export function ContactFaq() {
                       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-8 text-brand-ivory/60 font-light leading-relaxed pr-12">
+                      <p className="pb-8 text-brand-ivory/70 font-light leading-relaxed pr-12">
                         {faq.answer}
                       </p>
                     </motion.div>

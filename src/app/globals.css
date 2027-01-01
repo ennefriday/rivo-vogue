@@ -30,7 +30,6 @@
     background-color: var(--bg-color);
     color: var(--text-color);
     scroll-behavior: smooth;
-    transition: background-color 0.8s ease, color 0.8s ease;
   }
 
   /* 
@@ -78,6 +77,64 @@
   .mask-edges {
     mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
     -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  }
+}
+
+@layer components {
+  /* Fixed bottom bar for phones: booking on most pages, ordering on product pages */
+  .mobile-action-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 1rem calc(0.625rem + env(safe-area-inset-bottom));
+    background-color: var(--color-brand-charcoal);
+    border-top: 1px solid rgb(223 177 91 / 0.25);
+  }
+  @media (min-width: 48rem) {
+    .mobile-action-bar {
+      display: none;
+    }
+  }
+
+  .lightbox::backdrop {
+    background: transparent;
+  }
+
+  /* Large blurred glows are costly to paint on phones and barely visible there */
+  @media (max-width: 47.99rem) {
+    .pointer-events-none[class*="blur-["] {
+      display: none;
+    }
+  }
+}
+
+/* Entrance that never hides the text, so it paints with the first frame */
+.hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(1.5rem);
+  }
+}
+
+/* Words brighten as they scroll into view. Browsers without support show them normally. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-word {
+      animation: reveal-word linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+@keyframes reveal-word {
+  from {
+    opacity: 0.15;
   }
 }
 

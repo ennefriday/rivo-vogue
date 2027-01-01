@@ -1,7 +1,4 @@
-"use client";
-
-import { motion } from 'framer-motion';
-import { ProductCategory } from '@/lib/storeData';
+import type { ProductCategory } from '@/lib/storeData';
 
 interface StoreFilterBarProps {
   categories: ProductCategory[];
@@ -12,25 +9,28 @@ interface StoreFilterBarProps {
 
 export function StoreFilterBar({ categories, activeCategory, onSelect, productCounts }: StoreFilterBarProps) {
   return (
-    <div className="sticky top-[72px] z-40 bg-brand-charcoal/90 backdrop-blur-lg border-b border-brand-ivory/[0.06] py-3 px-6 lg:px-12 transition-all duration-300">
-      <div className="max-w-[1400px] mx-auto flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+    <div className="sticky top-0 z-30 bg-brand-charcoal/95 border-b border-brand-ivory/10 py-2.5">
+      <div
+        role="group"
+        aria-label="Filter products by category"
+        className="max-w-[1400px] mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar px-6 lg:px-12"
+      >
         {categories.map((category) => {
           const isActive = category === activeCategory;
-          const count = productCounts[category] ?? 0;
           return (
             <button
+              type="button"
               key={category}
               onClick={() => onSelect(category)}
-              className={`relative flex items-center gap-1.5 px-4 py-2 text-xs tracking-wider uppercase font-medium whitespace-nowrap rounded-full transition-all duration-250 ${
+              aria-pressed={isActive}
+              className={`flex items-center gap-2 min-h-11 px-4 text-sm font-medium whitespace-nowrap rounded-full border transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-gold ${
                 isActive
-                  ? 'bg-brand-gold/15 text-brand-gold border border-brand-gold/25'
-                  : 'text-brand-ivory/50 border border-transparent hover:text-brand-ivory hover:bg-brand-ivory/[0.04]'
+                  ? 'bg-brand-gold text-brand-charcoal border-brand-gold'
+                  : 'text-brand-ivory/80 border-brand-ivory/20 hover:text-brand-ivory hover:border-brand-ivory/40'
               }`}
             >
               {category}
-              <span className={`text-[9px] tabular-nums transition-colors duration-250 ${isActive ? 'text-brand-gold/70' : 'text-brand-ivory/30'}`}>
-                {count}
-              </span>
+              <span className="text-xs tabular-nums opacity-70">{productCounts[category] ?? 0}</span>
             </button>
           );
         })}

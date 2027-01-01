@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Service } from '@/lib/servicesData';
 import { coutureEase } from '@/lib/animations';
 import { Check, ArrowRight } from 'lucide-react';
@@ -23,7 +23,7 @@ export function PricingPackages({ service }: { service: Service }) {
           transition={{ duration: 1, ease: coutureEase }}
           className="text-center mb-20"
         >
-          <span className="text-[10px] font-sans tracking-[0.4em] uppercase text-brand-gold font-medium mb-4 block">
+          <span className="text-xs font-sans tracking-[0.2em] uppercase text-brand-gold font-medium mb-4 block">
             Investment
           </span>
           <h2 className="font-serif text-[clamp(2.5rem,5vw,4rem)] font-light leading-tight">
@@ -46,7 +46,7 @@ export function PricingPackages({ service }: { service: Service }) {
               }`}
             >
               {pkg.isPremium && (
-                <div className="absolute -top-3 left-10 md:left-14 bg-brand-gold text-brand-charcoal text-[9px] font-sans font-bold uppercase tracking-[0.2em] py-1.5 px-4 rounded-full shadow-lg">
+                <div className="absolute -top-3 left-10 md:left-14 bg-brand-gold text-brand-charcoal text-xs font-sans font-bold uppercase tracking-[0.2em] py-1.5 px-4 rounded-full shadow-lg">
                   Signature Experience
                 </div>
               )}
@@ -81,7 +81,7 @@ export function PricingPackages({ service }: { service: Service }) {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex items-center justify-between w-full py-5 px-8 rounded-full text-[10px] uppercase tracking-[0.2em] font-medium transition-all duration-500 ${
+                className={`flex items-center justify-between w-full py-5 px-8 rounded-full text-xs uppercase tracking-[0.2em] font-medium transition-all duration-500 ${
                   pkg.isPremium 
                     ? 'bg-brand-gold text-brand-charcoal hover:bg-brand-ivory hover:shadow-xl hover:shadow-brand-gold/20' 
                     : 'border border-brand-ivory/20 text-brand-ivory hover:border-brand-gold hover:text-brand-gold bg-transparent'

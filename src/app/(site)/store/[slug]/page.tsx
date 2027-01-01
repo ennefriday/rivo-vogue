@@ -1,8 +1,10 @@
 import { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { storeProducts, getProductBySlug } from '@/lib/storeData';
 import { ProductGallery } from '@/components/store/ProductGallery';
 import { ProductInfo } from '@/components/store/ProductInfo';
+import { ProductOrderBar } from '@/components/store/ProductOrderBar';
 import { RelatedProducts } from '@/components/store/RelatedProducts';
 import ScrollThemeWrapper from '@/components/layout/ScrollThemeWrapper';
 
@@ -45,17 +47,17 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         
         {/* Breadcrumb */}
         <div className="w-full px-6 lg:px-12 py-4 border-b border-brand-ivory/[0.06] max-w-[1400px] mx-auto">
-          <div className="flex items-center gap-2 text-[10px] tracking-widest uppercase font-sans text-brand-ivory/40">
-            <a href="/store" className="hover:text-brand-gold transition-colors">Store</a>
-            <span className="text-brand-ivory/15">/</span>
-            <a href="/store" className="hover:text-brand-gold transition-colors">{product.category}</a>
-            <span className="text-brand-ivory/15">/</span>
-            <span className="text-brand-ivory/70">{product.name}</span>
-          </div>
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm font-sans text-brand-ivory/70">
+            <Link href="/store" className="py-2 hover:text-brand-gold transition-colors">Store</Link>
+            <span className="text-brand-ivory/65" aria-hidden="true">/</span>
+            <span>{product.category}</span>
+            <span className="text-brand-ivory/65" aria-hidden="true">/</span>
+            <span className="text-brand-ivory truncate" aria-current="page">{product.name}</span>
+          </nav>
         </div>
 
         {/* Split Layout */}
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-10 lg:py-20">
+        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 pb-10 lg:py-20">
           <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 relative">
             
             {/* Left: Gallery */}
@@ -79,6 +81,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         )}
 
       </main>
+      <ProductOrderBar product={product} />
     </ScrollThemeWrapper>
   );
 }

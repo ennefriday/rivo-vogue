@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import Image from 'next/image';
+import { m as motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { coutureEase } from '@/lib/animations';
 import { Search, ShoppingBag } from 'lucide-react';
@@ -27,10 +28,13 @@ export function StoreHero() {
         style={{ scale: bgScale }}
         className="absolute inset-0 z-0 origin-center"
       >
-        <img 
+        <Image
+          fill
+          sizes="100vw"
+          preload
           src="/store.webp" 
           alt="Luxury Accessories Collection" 
-          className="w-full h-full object-cover grayscale-[30%]"
+          className="object-cover grayscale-[30%]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-brand-charcoal/70 via-brand-charcoal/50 to-brand-charcoal"></div>
       </motion.div>
@@ -38,38 +42,38 @@ export function StoreHero() {
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-12 text-center">
         <motion.div style={{ y: textY, opacity: textOpacity }}>
           <motion.span
-            initial={{ opacity: 0, y: 15 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: coutureEase }}
-            className="text-[10px] uppercase tracking-[0.4em] font-sans text-brand-gold font-medium mb-4 block"
+            className="text-xs uppercase tracking-[0.2em] font-sans text-brand-gold font-medium mb-4 block"
           >
             The Rivo Boutique
           </motion.span>
           
           <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, ease: coutureEase, delay: 0.15 }}
-            className="font-serif text-[clamp(2.2rem,6vw,4.5rem)] font-light leading-[0.95] tracking-tight mb-4"
+            className="hero-rise font-serif text-[clamp(2.2rem,6vw,4.5rem)] font-light leading-[0.95] tracking-tight mb-4"
           >
             Shop Our Collection
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 15 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: coutureEase, delay: 0.3 }}
-            className="font-sans text-sm text-brand-ivory/60 font-light max-w-md mx-auto leading-relaxed mb-8"
+            className="font-sans text-sm text-brand-ivory/70 font-light max-w-md mx-auto leading-relaxed mb-8"
           >
             Dresses, bags, shoes &amp; perfumes — curated for the modern woman.
           </motion.p>
 
           {/* Trust badges */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: coutureEase, delay: 0.45 }}
-            className="flex items-center justify-center gap-6 text-[10px] uppercase tracking-widest text-brand-ivory/40 font-sans"
+            className="flex items-center justify-center gap-6 text-xs uppercase tracking-widest text-brand-ivory/65 font-sans"
           >
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-green-400"></span>

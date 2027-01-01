@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Phone, Mail, MapPin, Clock, ArrowRight } from 'lucide-react';
 import { servicesList } from '@/lib/servicesData';
 import { coutureEase } from '@/lib/animations';
@@ -63,7 +63,7 @@ export function ContactSplitLayout() {
                 </div>
                 <div>
                   <h3 className="font-serif text-lg text-brand-ivory mb-1">Phone & WhatsApp</h3>
-                  <p className="text-sm text-brand-ivory/60 font-light mb-2">Available Mon-Sat, 9am - 6pm</p>
+                  <p className="text-sm text-brand-ivory/70 font-light mb-2">Available Mon-Sat, 9am - 6pm</p>
                   <a href="tel:07088835025" className="text-sm hover:text-brand-gold transition-colors block">0708 883 5025</a>
                 </div>
               </div>
@@ -74,7 +74,7 @@ export function ContactSplitLayout() {
                 </div>
                 <div>
                   <h3 className="font-serif text-lg text-brand-ivory mb-1">Email</h3>
-                  <p className="text-sm text-brand-ivory/60 font-light mb-2">For press and general inquiries</p>
+                  <p className="text-sm text-brand-ivory/70 font-light mb-2">For press and general inquiries</p>
                   <a href="mailto:concierge@rivovogue.com" className="text-sm hover:text-brand-gold transition-colors block">concierge@rivovogue.com</a>
                 </div>
               </div>
@@ -85,7 +85,7 @@ export function ContactSplitLayout() {
                 </div>
                 <div>
                   <h3 className="font-serif text-lg text-brand-ivory mb-1">Fashion House Address</h3>
-                  <p className="text-sm text-brand-ivory/60 font-light leading-relaxed">
+                  <p className="text-sm text-brand-ivory/70 font-light leading-relaxed">
                     109 Upper Afiesere Rd,<br />
                     Ughelli 333105, Delta
                   </p>
@@ -100,15 +100,15 @@ export function ContactSplitLayout() {
             <div className="p-6 border border-brand-ivory/10 rounded-xl bg-brand-charcoal/50 backdrop-blur-sm">
               <ul className="space-y-3 text-sm font-light">
                 <li className="flex justify-between border-b border-brand-ivory/5 pb-3">
-                  <span className="text-brand-ivory/60">Monday - Friday</span>
+                  <span className="text-brand-ivory/70">Monday - Friday</span>
                   <span className="text-brand-ivory">9:00 AM - 6:00 PM</span>
                 </li>
                 <li className="flex justify-between border-b border-brand-ivory/5 pb-3">
-                  <span className="text-brand-ivory/60">Saturday</span>
+                  <span className="text-brand-ivory/70">Saturday</span>
                   <span className="text-brand-ivory">10:00 AM - 6:00 PM</span>
                 </li>
                 <li className="flex justify-between pt-1">
-                  <span className="text-brand-ivory/60">Sunday</span>
+                  <span className="text-brand-ivory/70">Sunday</span>
                   <span className="text-brand-gold">By Appointment Only</span>
                 </li>
               </ul>
@@ -127,7 +127,7 @@ export function ContactSplitLayout() {
         >
           <div className="mb-10">
             <h2 className="font-serif text-3xl font-light mb-2">Book a Consultation</h2>
-            <p className="text-sm text-brand-ivory/60 font-light">Fill out the form below to send us a direct WhatsApp inquiry. We typically respond within 2 hours.</p>
+            <p className="text-sm text-brand-ivory/70 font-light">Fill out the form below to send us a direct WhatsApp inquiry. We typically respond within 2 hours.</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-8">
@@ -143,7 +143,7 @@ export function ContactSplitLayout() {
                 placeholder="Full Name"
                 id="name"
               />
-              <label htmlFor="name" className="absolute left-0 top-3 text-sm text-brand-ivory/40 font-light transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-brand-gold peer-valid:-top-4 peer-valid:text-xs">
+              <label htmlFor="name" className="absolute left-0 top-3 text-sm text-brand-ivory/65 font-light transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-brand-gold peer-valid:-top-4 peer-valid:text-xs">
                 Full Name *
               </label>
             </div>
@@ -160,7 +160,7 @@ export function ContactSplitLayout() {
                   placeholder="Phone Number"
                   id="phone"
                 />
-                <label htmlFor="phone" className="absolute left-0 top-3 text-sm text-brand-ivory/40 font-light transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-brand-gold peer-valid:-top-4 peer-valid:text-xs">
+                <label htmlFor="phone" className="absolute left-0 top-3 text-sm text-brand-ivory/65 font-light transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-brand-gold peer-valid:-top-4 peer-valid:text-xs">
                   Phone Number *
                 </label>
               </div>
@@ -175,7 +175,7 @@ export function ContactSplitLayout() {
                   placeholder="Email Address"
                   id="email"
                 />
-                <label htmlFor="email" className="absolute left-0 top-3 text-sm text-brand-ivory/40 font-light transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-brand-gold peer-valid:-top-4 peer-valid:text-xs">
+                <label htmlFor="email" className="absolute left-0 top-3 text-sm text-brand-ivory/65 font-light transition-all peer-focus:-top-4 peer-focus:text-xs peer-focus:text-brand-gold peer-valid:-top-4 peer-valid:text-xs">
                   Email Address
                 </label>
               </div>
@@ -208,7 +208,7 @@ export function ContactSplitLayout() {
                   onChange={handleChange}
                   className="w-full bg-transparent border-b border-brand-ivory/20 py-3 text-brand-ivory focus:outline-none focus:border-brand-gold transition-colors cursor-pointer"
                 />
-                <label className="absolute left-0 -top-4 text-xs text-brand-ivory/40 font-light">
+                <label className="absolute left-0 -top-4 text-xs text-brand-ivory/65 font-light">
                   Preferred Date (Optional)
                 </label>
               </div>
@@ -225,7 +225,7 @@ export function ContactSplitLayout() {
                 placeholder="Tell us about your event, style, or specific requirements..."
                 id="message"
               ></textarea>
-              <label htmlFor="message" className="absolute left-0 top-7 text-sm text-brand-ivory/40 font-light transition-all peer-focus:top-0 peer-focus:text-xs peer-focus:text-brand-gold peer-valid:top-0 peer-valid:text-xs">
+              <label htmlFor="message" className="absolute left-0 top-7 text-sm text-brand-ivory/65 font-light transition-all peer-focus:top-0 peer-focus:text-xs peer-focus:text-brand-gold peer-valid:top-0 peer-valid:text-xs">
                 Your Message *
               </label>
             </div>

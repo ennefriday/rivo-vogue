@@ -1,118 +1,34 @@
 'use client';
 
-import React, { useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
+import { useRef, type ReactNode } from 'react';
+import { m, useScroll, useTransform } from 'framer-motion';
 
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
+const LIGHT_BG = '#E8E3DB';
+const LIGHT_TEXT = '#0A0908';
+const DARK_TEXT = '#FDFBF7';
 
-/*
- * ScrollThemeTransition
- * ─────────────────────
- * Wraps two sections (TransformationSection + TrustSection) and drives a
- * seamless, scroll-scrubbed crossfade between the dark brand theme and a
- * warm light theme.
- *
- * Architecture:
- *   ┌─ wrapper (position: relative, isolate)
- *   │  ├─ lightOverlay (position: absolute, full-size, light bg)
- *   │  │   → opacity animated from 0 → 1 → 1 → 0 via GSAP scrub
- *   │  └─ contentWrapper (position: relative, z-10)
- *   │      └─ children (TransformationSection, TrustSection)
- *
- * The overlay's opacity is scrubbed via ScrollTrigger so the transition is
- * perfectly tied to the user's scroll position. Large feathered edges on
- * the overlay (via CSS mask-image) eliminate any hard lines.
- */
+const FEATHER =
+  'linear-gradient(to bottom, transparent, black 12vh, black calc(100% - 12vh), transparent)';
 
-// Light theme palette
-const LIGHT_BG    = '#E8E3DB';   // Warm cream — elegant, not sterile
-const LIGHT_TEXT  = '#0A0908';   // Near-black for legibility
-const DARK_TEXT   = '#FDFBF7';   // Brand ivory
+/** Fades the wrapped sections from the dark theme to cream and back as they scroll past. */
+export default function ScrollThemeTransition({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
 
-export default function ScrollThemeTransition({ children }: { children: React.ReactNode }) {
-  const wrapperRef  = useRef<HTMLDivElement>(null);
-  const overlayRef  = useRef<HTMLDivElement>(null);
-  const contentRef  = useRef<HTMLDivElement>(null);
-
-  useGSAP(() => {
-    const wrapper = wrapperRef.current;
-    const overlay = overlayRef.current;
-    const content = contentRef.current;
-    if (!wrapper || !overlay || !content) return;
-
-    // Timeline scrubbed by scroll position through the wrapper
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: wrapper,
-        start: 'top bottom',     // Begin when top of wrapper hits bottom of viewport
-        end:   'bottom top',     // End when bottom of wrapper exits top of viewport
-        scrub: 1.2,              // Smooth 1.2s interpolation for buttery feel
-        invalidateOnRefresh: true,
-      },
-    });
-
-    // Phase 1 (0% → 15%): Dark → Light crossfade as section enters
-    // Phase 2 (15% → 85%): Hold at full light
-    // Phase 3 (85% → 100%): Light → Dark crossfade as section exits
-    tl
-      .fromTo(overlay,
-        { opacity: 0 },
-        { opacity: 1, ease: 'power2.inOut', duration: 0.15 },   // 0 → 15%
-      )
-      .to(overlay,
-        { opacity: 1, duration: 0.70 },                          // 15 → 85% (hold)
-      )
-      .to(overlay,
-        { opacity: 0, ease: 'power2.inOut', duration: 0.15 },    // 85 → 100%
-      );
-
-    // Mirror timeline for text color (dark ivory → charcoal → dark ivory)
-    const textTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: wrapper,
-        start: 'top bottom',
-        end:   'bottom top',
-        scrub: 1.2,
-        invalidateOnRefresh: true,
-      },
-    });
-
-    textTl
-      .fromTo(content,
-        { color: DARK_TEXT },
-        { color: LIGHT_TEXT, ease: 'power2.inOut', duration: 0.15 },
-      )
-      .to(content,
-        { color: LIGHT_TEXT, duration: 0.70 },
-      )
-      .to(content,
-        { color: DARK_TEXT, ease: 'power2.inOut', duration: 0.15 },
-      );
-  }, { scope: wrapperRef });
+  const stops = [0, 0.15, 0.85, 1];
+  const opacity = useTransform(scrollYProgress, stops, [0, 1, 1, 0]);
+  const color = useTransform(scrollYProgress, stops, [DARK_TEXT, LIGHT_TEXT, LIGHT_TEXT, DARK_TEXT]);
 
   return (
-    <div ref={wrapperRef} className="relative isolate">
-      {/* Light background overlay — feathered edges via CSS mask for seamless blending */}
-      <div
-        ref={overlayRef}
-        className="absolute inset-0 pointer-events-none will-change-[opacity]"
-        style={{
-          backgroundColor: LIGHT_BG,
-          opacity: 0,
-          maskImage:    'linear-gradient(to bottom, transparent, black 12vh, black calc(100% - 12vh), transparent)',
-          WebkitMaskImage: 'linear-gradient(to bottom, transparent, black 12vh, black calc(100% - 12vh), transparent)',
-        }}
+    <div ref={ref} className="relative isolate">
+      <m.div
+        className="absolute inset-0 pointer-events-none"
+        style={{ backgroundColor: LIGHT_BG, opacity, maskImage: FEATHER, WebkitMaskImage: FEATHER }}
         aria-hidden="true"
       />
-
-      {/* Content rendered above the overlay */}
-      <div ref={contentRef} className="relative z-10">
+      <m.div className="relative z-10" style={{ color }}>
         {children}
-      </div>
+      </m.div>
     </div>
   );
 }

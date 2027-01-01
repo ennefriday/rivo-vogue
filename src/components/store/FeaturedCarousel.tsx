@@ -1,5 +1,6 @@
 "use client";
 
+import Image from 'next/image';
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { Product } from '@/lib/storeData';
 import Link from 'next/link';
@@ -45,7 +46,7 @@ export function FeaturedCarousel({ products }: { products: Product[] }) {
         {/* Header row */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <span className="text-[10px] font-sans tracking-[0.3em] uppercase text-brand-gold font-medium mb-1.5 block">
+            <span className="text-xs font-sans tracking-[0.2em] uppercase text-brand-gold font-medium mb-1.5 block">
               Just In
             </span>
             <h2 className="font-serif text-2xl md:text-3xl font-light text-brand-ivory">
@@ -96,15 +97,17 @@ export function FeaturedCarousel({ products }: { products: Product[] }) {
               >
                 {/* Image — same aspect-ratio and size as grid cards */}
                 <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-brand-charcoal border border-brand-ivory/[0.06]">
-                  <img
+                  <Image
+                    fill
+                    sizes="220px"
                     src={product.coverImage}
                     alt={product.name}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
                     draggable="false"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-charcoal/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   {product.isNewArrival && (
-                    <span className="absolute top-2.5 left-2.5 bg-brand-gold text-brand-charcoal text-[8px] uppercase tracking-widest font-bold px-2 py-0.5 rounded-sm">
+                    <span className="absolute top-2.5 left-2.5 bg-brand-gold text-brand-charcoal text-xs uppercase tracking-widest font-bold px-2 py-0.5 rounded-sm">
                       New
                     </span>
                   )}
@@ -112,7 +115,7 @@ export function FeaturedCarousel({ products }: { products: Product[] }) {
 
                 {/* Info below image */}
                 <div className="mt-3 space-y-0.5">
-                  <p className="text-[10px] text-brand-gold/80 tracking-widest uppercase font-sans">{product.category}</p>
+                  <p className="text-xs text-brand-gold/80 tracking-widest uppercase font-sans">{product.category}</p>
                   <h3 className="font-serif text-sm font-light text-brand-ivory leading-snug line-clamp-1">{product.name}</h3>
                   <p className="font-sans text-xs font-medium text-brand-ivory/80 tracking-wide">{product.price}</p>
                 </div>

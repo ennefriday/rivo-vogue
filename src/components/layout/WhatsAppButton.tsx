@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { coutureEase } from '@/lib/animations';
 
@@ -19,7 +19,7 @@ export default function WhatsAppButton({
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`;
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
+    <div className="fixed bottom-6 right-6 z-40 hidden md:flex items-center gap-3">
       {/* Tooltip on Hover */}
       <AnimatePresence>
         {isHovered && (

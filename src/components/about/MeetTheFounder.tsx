@@ -1,7 +1,8 @@
 "use client";
 
+import Image from 'next/image';
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { m as motion, useScroll, useTransform } from 'framer-motion';
 import { founderData } from '@/lib/aboutData';
 import { coutureEase } from '@/lib/animations';
 
@@ -40,7 +41,7 @@ export function MeetTheFounder() {
               <h3 className="font-sans font-bold text-xl md:text-2xl mb-1 text-brand-ivory">
                 {founderData.name}
               </h3>
-              <p className="font-sans text-brand-ivory/60">
+              <p className="font-sans text-brand-ivory/70">
                 {founderData.role}
               </p>
             </div>
@@ -49,9 +50,12 @@ export function MeetTheFounder() {
 
         {/* Right: Founder Image */}
         <div className="relative aspect-[3/4] overflow-hidden w-full max-w-md mx-auto md:max-w-none order-1 md:order-2 rounded-sm bg-brand-charcoal">
-          <div 
-            className="w-full h-full bg-cover bg-center grayscale-0 md:grayscale md:hover:grayscale-0 transition-all duration-1000"
-            style={{ backgroundImage: `url(${founderData.image})` }}
+          <Image
+            src={founderData.image}
+            alt={founderData.name}
+            fill
+            sizes="(max-width: 767px) 100vw, 50vw"
+            className="object-cover grayscale-0 md:grayscale md:hover:grayscale-0 transition-all duration-1000"
           />
         </div>
 
