@@ -50,13 +50,12 @@ A WhatsApp button floats on every page, so a visitor is always one tap from the 
   <img src="https://img.shields.io/badge/React_19-20232A?style=flat&logo=react&logoColor=61DAFB" alt="React 19">
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript">
   <img src="https://img.shields.io/badge/Tailwind_CSS_4-0B1120?style=flat&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS 4">
-  <img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=flat&logo=framer&logoColor=white" alt="Framer Motion">
   <img src="https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white" alt="Vercel">
 </p>
 
 - **Next.js App Router** with the React Compiler switched on.
 - **Static pages for every service and product.** `generateStaticParams` builds them ahead of time, and `generateMetadata` gives each its own title and description for search.
-- **Framer Motion**, loaded on demand, for scroll reveals and the home page's scroll-driven theme change.
+- **Motion in plain CSS**, with no animation library: a stitched-seam logo opening, scroll-linked effects, scroll reveals, and photos that travel between pages using React's `ViewTransition`.
 - **Fraunces and Public Sans** through `next/font`, with sizes that scale smoothly between phone and desktop.
 - **Accessibility:** a skip link, visible focus states, and a static fallback for anyone who has reduced motion turned on.
 - **Content lives in plain TypeScript files** in `src/lib`, so services, products and copy can change without touching the components.
@@ -85,6 +84,7 @@ Then open http://localhost:3000.
 src/
 ├── app/(site)/          pages: home, about, services/[slug], store/[slug], contact
 ├── components/
+│   ├── ui/              shared pieces: headline reveals, photos, carousel, process, FAQ
 │   ├── home/            hero, portfolio, testimonials, store teaser
 │   ├── about/           founder, story, values, gallery
 │   ├── services/        service pages, packages, process, FAQ

@@ -5,6 +5,7 @@ export interface AudienceItem {
   description: string;
   badge: string;
   imageSrc: string;
+  href: string;
 }
 
 export interface TransformationPillar {
@@ -40,6 +41,8 @@ export interface PortfolioItem {
   aspectRatio: 'portrait' | 'landscape' | 'square';
   caption: string;
   posterSrc?: string;
+  /** Width divided by height, used to lay out the portfolio row. */
+  ratio: number;
 }
 
 export interface TestimonialItem {
@@ -59,6 +62,7 @@ export interface TestimonialItem {
 export const AUDIENCE_LIST: AudienceItem[] = [
   {
     id: 'brides',
+    href: '/services/wedding-gowns',
     title: 'Brides-to-Be',
     subtitle: 'Bridal Royalty',
     description: 'Breathtaking bridal gowns crafted to make your dream day unforgettable.',
@@ -67,6 +71,7 @@ export const AUDIENCE_LIST: AudienceItem[] = [
   },
   {
     id: 'bridal-trains',
+    href: '/services/bridal-accessories',
     title: 'Bridesmaids & Bridal Trains',
     subtitle: 'Coordinated Harmony',
     description: 'Elegant, perfectly coordinated dresses for your bridal party that look expensive but fit your budget.',
@@ -75,6 +80,7 @@ export const AUDIENCE_LIST: AudienceItem[] = [
   },
   {
     id: 'asoebi-groups',
+    href: '/services/asoebi-specialization',
     title: 'Wedding Guests & Asoebi Groups',
     subtitle: 'Cultural Splendor',
     description: 'Head-turning bespoke styles tailored with precision, ensuring you stand out brilliantly at every celebration.',
@@ -83,6 +89,7 @@ export const AUDIENCE_LIST: AudienceItem[] = [
   },
   {
     id: 'gala-attendees',
+    href: '/services/custom-tailoring',
     title: 'Red Carpet & Gala Attendees',
     subtitle: 'High-Society Glamour',
     description: 'Showstopping evening gowns that deliver red-carpet glamour and sophisticated style at an accessible price.',
@@ -91,6 +98,7 @@ export const AUDIENCE_LIST: AudienceItem[] = [
   },
   {
     id: 'fashion-forward',
+    href: '/services/designer-bags-shoes',
     title: 'Fashion-Forward Women',
     subtitle: 'Curated Elegance',
     description: 'Curated statement accessories and premium footwear designed to elevate your look effortlessly.',
@@ -99,6 +107,7 @@ export const AUDIENCE_LIST: AudienceItem[] = [
   },
   {
     id: 'luxury-shoppers',
+    href: '/store',
     title: 'Curated Luxury Shoppers',
     subtitle: 'Exclusive Boutique',
     description: 'Exclusive ready-to-wear pieces offering international boutique quality without the extravagant markup.',
@@ -115,7 +124,7 @@ export const STORE_SHOWCASE_SLUGS = [
   'regal-emerald-velvet-gown',
   'ivory-duchess-satin',
   'champagne-lace-asoebi',
-  'signature-scent-3',
+  'signature-scent-7',
   'luxury-bag-5',
   'luxury-bag-7',
   'luxury-shoe-4',
@@ -246,6 +255,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'image',
     mediaSrc: '/portfolio/bride-to-be.webp',
+    ratio: 0.74,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   },
@@ -255,6 +265,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'image',
     mediaSrc: '/portfolio/bride1.webp',
+    ratio: 0.88,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   },
@@ -264,6 +275,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'image',
     mediaSrc: '/portfolio/bride2.webp',
+    ratio: 0.89,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   },
@@ -273,6 +285,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'image',
     mediaSrc: '/portfolio/bride3.webp',
+    ratio: 1.12,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   },
@@ -282,6 +295,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Asoebi & Party',
     mediaType: 'image',
     mediaSrc: '/portfolio/asoebi.webp',
+    ratio: 0.74,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   },
@@ -291,6 +305,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Asoebi & Party',
     mediaType: 'image',
     mediaSrc: '/portfolio/aseobi2.webp',
+    ratio: 0.75,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   },
@@ -300,6 +315,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'image',
     mediaSrc: '/portfolio/bride4.webp',
+    ratio: 0.70,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   },
@@ -309,6 +325,7 @@ export const PORTFOLIO_IMAGES: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'image',
     mediaSrc: '/portfolio/bride5.webp',
+    ratio: 0.81,
     aspectRatio: 'portrait',
     caption: 'Discover real stories of women who chose Rivo Vogue.',
   }
@@ -321,6 +338,7 @@ export const PORTFOLIO_VIDEOS: PortfolioItem[] = [
     category: 'Bridal Gowns',
     mediaType: 'video',
     mediaSrc: 'https://res.cloudinary.com/dwrcqtkjc/video/upload/v1787923377/port1_fqm0h8.mp4',
+    ratio: 0.5625,
     posterSrc: '/media/portfolio-1-poster.webp',
     aspectRatio: 'portrait',
     caption: 'Hand-beaded cathedral gown featuring ivory Swarovski crystals and embroidered Chantilly lace overlay.',
@@ -331,6 +349,7 @@ export const PORTFOLIO_VIDEOS: PortfolioItem[] = [
     category: 'Bespoke Couture',
     mediaType: 'video',
     mediaSrc: 'https://res.cloudinary.com/dwrcqtkjc/video/upload/v1787923934/port2_yoh7l2.mp4',
+    ratio: 0.5625,
     posterSrc: '/media/portfolio-2-poster.webp',
     aspectRatio: 'portrait',
     caption: 'Fluid silk georgette drape and structural corsetry in motion during bridal preview.',

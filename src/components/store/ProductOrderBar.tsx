@@ -1,22 +1,33 @@
-import { MessageCircle } from 'lucide-react';
+'use client';
+
+import { useEffect, useState } from 'react';
 import type { Product } from '@/lib/storeData';
 import { whatsappUrl } from '@/lib/site';
 
-/** Keeps the price and order button in reach on phones. */
+/** Keeps the price and order button in reach on phones while the main button is off screen. */
 export function ProductOrderBar({ product }: { product: Product }) {
+  const [isMainVisible, setIsMainVisible] = useState(false);
+
+  useEffect(() => {
+    const main = document.getElementById('order-button');
+    if (!main) return;
+    const io = new IntersectionObserver(([entry]) => setIsMainVisible(entry.isIntersecting));
+    io.observe(main);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <div className="mobile-action-bar" role="region" aria-label="Order this product">
+    <div className="action-bar" data-hidden={isMainVisible} role="region" aria-label="Order this product">
       <div className="flex-1 min-w-0">
-        <p className="!text-sm text-brand-ivory/75 truncate">{product.name}</p>
-        <p className="!text-base !font-semibold text-brand-gold">{product.price}</p>
+        <p className="text-[0.9375rem] leading-snug truncate">{product.name}</p>
+        <p className="font-[600] leading-snug">{product.price}</p>
       </div>
       <a
         href={whatsappUrl(`Hello Rivo Vogue, I am interested in ordering the ${product.name} (${product.price}). Can we discuss the details?`)}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-full bg-brand-gold text-brand-charcoal font-sans text-sm font-semibold active:scale-[0.98] transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+        className="btn btn-ink !min-h-12"
       >
-        <MessageCircle className="w-4 h-4" aria-hidden="true" />
         Order
       </a>
     </div>

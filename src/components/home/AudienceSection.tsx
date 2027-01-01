@@ -1,59 +1,83 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
-import { m as motion } from 'framer-motion';
-import { GownBadgeIcon } from '@/components/icons/GownBadgeIcon';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import Carousel from '@/components/ui/Carousel';
+import Lines from '@/components/ui/Lines';
 import { AUDIENCE_LIST } from '@/lib/homeData';
-import { coutureEase } from '@/lib/animations';
-
-// Staggered columns on tablet and desktop.
-const COLUMN_OFFSETS = ['md:-mt-12', 'md:mt-16', 'md:mt-4'];
 
 export default function AudienceSection() {
-  return (
-    <section className="relative py-16 sm:py-28 bg-brand-charcoal text-brand-ivory md:px-6 lg:px-12 border-t border-brand-gold/10 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: coutureEase }}
-          className="max-w-4xl px-6 md:px-0 pb-8 md:pb-16"
-        >
-          <div className="inline-flex items-center gap-3 mb-4">
-            <GownBadgeIcon className="w-3.5 h-3.5 text-brand-pink" />
-            <span className="font-sans text-xs uppercase tracking-[0.2em] text-brand-pink font-medium">
-              For Women Who Know Their Style
-            </span>
-          </div>
-          <h2 className="font-serif text-[clamp(2rem,4vw,3.5rem)] font-light leading-[1.15] tracking-tight">
-            Quality fashion for every occasion, thoughtfully made around you.
-          </h2>
-        </motion.div>
+  const [active, setActive] = useState(0);
+  const heading = <Lines lines={['Made for', <em key="o">every occasion</em>]} />;
 
-        {/* Swipeable row on phones, staggered grid from tablet up */}
-        <div className="flex md:grid md:grid-cols-3 gap-3 md:gap-4 lg:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar px-6 md:px-0 scroll-px-6 md:pt-12 md:pb-16">
-          {AUDIENCE_LIST.map((item, index) => (
-            <article
-              key={item.id}
-              className={`group relative shrink-0 snap-start w-[78vw] max-w-[340px] md:w-auto md:max-w-none aspect-[3/4] overflow-hidden rounded-lg md:rounded-none bg-brand-ivory/5 ${COLUMN_OFFSETS[index % 3]}`}
-            >
-              <Image
-                src={item.imageSrc}
-                alt=""
-                fill
-                sizes="(max-width: 767px) 78vw, 33vw"
-                className="object-cover transition-transform duration-1000 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 via-45% to-transparent pointer-events-none" />
-              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-                <h3 className="font-serif !text-2xl lg:!text-3xl font-light mb-2">{item.title}</h3>
-                <p className="font-sans !text-base text-brand-ivory/90 font-light leading-relaxed">{item.description}</p>
+  return (
+    <section className="pb-[clamp(4.5rem,10vw,10rem)]">
+      {/* Desktop: hovering a name changes the photograph */}
+      <div className="hidden lg:grid gutter grid-cols-12 gap-x-10">
+        <div className="col-span-5">
+          <div className="photo sticky top-24 h-[calc(100svh-8rem)] max-h-[56rem]" data-reveal="photo">
+            <div className="photo-clip">
+              <div className="photo-in">
+                {AUDIENCE_LIST.map((item, i) => (
+                  <Image
+                    key={item.id}
+                    src={item.imageSrc}
+                    alt={i === active ? item.title : ''}
+                    fill
+                    sizes="42vw"
+                    className="object-cover object-top !transition-[clip-path,scale] !duration-[1.1s] !ease-drape"
+                    style={{
+                      zIndex: i === active ? 2 : 1,
+                      clipPath: i === active ? 'inset(0)' : 'inset(100% 0 0 0)',
+                      scale: i === active ? 1 : 1.15,
+                    }}
+                  />
+                ))}
               </div>
-            </article>
-          ))}
+            </div>
+          </div>
+        </div>
+        <div className="col-span-6 col-start-7 self-center py-10">
+          {heading}
+          <ul className="mt-14 border-t border-ink/15">
+            {AUDIENCE_LIST.map((item, i) => (
+              <li key={item.id} className="border-b border-ink/15">
+                <Link
+                  href={item.href}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  className="group block py-6"
+                >
+                  <span className={`display-3 flex items-center justify-between gap-6 transition-[translate,color] duration-700 ease-couture ${i === active ? 'translate-x-4 text-ink' : 'text-ink/55'}`}>
+                    {item.title}
+                    <ArrowRight className={`w-5 h-5 shrink-0 mr-4 transition-[opacity,translate] duration-700 ease-couture ${i === active ? 'opacity-100' : 'opacity-0 -translate-x-4'}`} aria-hidden="true" />
+                  </span>
+                  <span className={`grid transition-[grid-template-rows,opacity] duration-700 ease-couture ${i === active ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                    <span className="overflow-hidden">
+                      <span className="block pt-3 pl-4 max-w-[46ch] text-ink/75">{item.description}</span>
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
+
+      {/* Phones and tablets */}
+      <Carousel label="Who we dress" heading={heading} className="lg:hidden">
+        {AUDIENCE_LIST.map((item) => (
+          <Link key={item.id} href={item.href} className="group shrink-0 snap-start w-[76vw] max-w-[22rem]">
+            <span className="relative block aspect-[4/5] overflow-hidden bg-shell">
+              <Image src={item.imageSrc} alt="" fill sizes="(max-width: 480px) 76vw, 352px" className="object-cover object-top" />
+            </span>
+            <h3 className="display-3 mt-5">{item.title}</h3>
+            <p className="mt-2 text-ink/75">{item.description}</p>
+          </Link>
+        ))}
+      </Carousel>
     </section>
   );
 }

@@ -1,12 +1,11 @@
-"use client";
+'use client';
 
-import { useState, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { Product, ProductCategory } from '@/lib/storeData';
-import { ProductRevealCard } from './ProductRevealCard';
-import { StoreFilterBar } from './StoreFilterBar';
-import { Truck, ShieldCheck, MessageCircle } from 'lucide-react';
+import { ProductCard } from './ProductCard';
 
 const CATEGORIES: ProductCategory[] = ['All', 'Dresses', 'Bags', 'Shoes', 'Perfumes'];
+type Sort = 'featured' | 'low' | 'high';
 
 /** Takes one product from each category in turn, so "All" opens with a mix. */
 function mixCategories(products: Product[]) {
@@ -15,82 +14,74 @@ function mixCategories(products: Product[]) {
   return Array.from({ length: longest }, (_, i) => groups.flatMap((g) => g[i] ?? [])).flat();
 }
 
+const amount = (p: Product) => Number(p.price.replace(/\D/g, ''));
+
 export function ProductGrid({ initialProducts }: { initialProducts: Product[] }) {
-  const [activeCategory, setActiveCategory] = useState<ProductCategory>('All');
-  const gridRef = useRef<HTMLDivElement>(null);
+  const [category, setCategory] = useState<ProductCategory>('All');
+  const [sort, setSort] = useState<Sort>('featured');
+  const topRef = useRef<HTMLDivElement>(null);
+  const threadRef = useRef<HTMLSpanElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
 
-  const productCounts = Object.fromEntries(
-    CATEGORIES.map((c) => [c, c === 'All' ? initialProducts.length : initialProducts.filter((p) => p.category === c).length]),
-  );
+  // Slide the stitched underline to the chosen category.
+  useLayoutEffect(() => {
+    const move = () => {
+      const tab = tabsRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+      if (!tab || !threadRef.current) return;
+      threadRef.current.style.width = `${tab.offsetWidth}px`;
+      threadRef.current.style.translate = `${tab.offsetLeft}px 0`;
+    };
+    move();
+    document.fonts?.ready.then(move);
+    window.addEventListener('resize', move);
+    return () => window.removeEventListener('resize', move);
+  }, [category]);
 
-  const filteredProducts =
-    activeCategory === 'All'
-      ? mixCategories(initialProducts)
-      : initialProducts.filter((p) => p.category === activeCategory);
+  const inCategory = category === 'All' ? mixCategories(initialProducts) : initialProducts.filter((p) => p.category === category);
+  const products = sort === 'featured' ? inCategory : [...inCategory].sort((a, b) => (sort === 'low' ? amount(a) - amount(b) : amount(b) - amount(a)));
 
-  const handleSelect = (category: ProductCategory) => {
-    setActiveCategory(category);
-    gridRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const choose = (next: ProductCategory) => {
+    setCategory(next);
+    const top = topRef.current;
+    if (top && top.getBoundingClientRect().top < 0) top.scrollIntoView({ block: 'start' });
   };
 
   return (
-    <section className="bg-brand-charcoal min-h-screen">
-      <StoreFilterBar
-        categories={CATEGORIES}
-        activeCategory={activeCategory}
-        onSelect={handleSelect}
-        productCounts={productCounts}
-      />
-
-      <div ref={gridRef} className="scroll-mt-16 py-8 md:py-16 px-6 lg:px-12 max-w-[1400px] mx-auto">
-
-        {/* Results summary */}
-        <div className="flex items-center justify-between mb-8">
-          <p className="!text-sm text-brand-ivory/70" aria-live="polite">
-            Showing <span className="text-brand-ivory font-medium">{filteredProducts.length}</span> product{filteredProducts.length !== 1 ? 's' : ''}
-            {activeCategory !== 'All' && <> in <span className="text-brand-gold/80">{activeCategory}</span></>}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 md:gap-x-6 md:gap-y-10">
-          {filteredProducts.map((product) => (
-            <ProductRevealCard key={product.id} product={product} />
-          ))}
+    <section>
+      <div ref={topRef} />
+      <div className="sticky top-0 z-20 bg-ivory border-b border-ink/15">
+        <div className="gutter flex items-center justify-between gap-6">
+          <div ref={tabsRef} role="group" aria-label="Filter by category" className="relative flex gap-6 sm:gap-9 overflow-x-auto no-scrollbar -mx-[var(--gutter)] px-[var(--gutter)] sm:mx-0 sm:px-0">
+            {CATEGORIES.map((c) => (
+              <button
+                type="button"
+                key={c}
+                onClick={() => choose(c)}
+                aria-pressed={c === category}
+                className={`min-h-14 whitespace-nowrap font-[550] transition-colors duration-500 focus-visible:-outline-offset-4 ${c === category ? 'text-ink' : 'text-ink/65 hover:text-ink'}`}
+              >
+                {c}
+              </button>
+            ))}
+            <span ref={threadRef} className="stitch absolute left-0 bottom-0 transition-[width,translate] duration-700 ease-couture" aria-hidden="true" />
+          </div>
+          <label className="hidden sm:flex items-center gap-2 shrink-0">
+            <span className="text-ink/70">Sort</span>
+            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="min-h-11 bg-transparent font-[550]">
+              <option value="featured">Featured</option>
+              <option value="low">Price, low to high</option>
+              <option value="high">Price, high to low</option>
+            </select>
+          </label>
         </div>
       </div>
 
-      {/* Trust / Delivery info strip */}
-      <div className="border-t border-brand-ivory/[0.06] bg-[#0a0807]">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12 py-10 md:py-14">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12">
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full border border-brand-gold/15 flex items-center justify-center shrink-0 bg-brand-gold/[0.04]">
-                <Truck className="w-4 h-4 text-brand-gold" />
-              </div>
-              <div>
-                <p className="font-serif text-sm text-brand-ivory mb-1">State Wide Delivery</p>
-                <p className="text-xs text-brand-ivory/65 font-light leading-relaxed">Secure tracked delivery anywhere in Delta State.</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full border border-brand-gold/15 flex items-center justify-center shrink-0 bg-brand-gold/[0.04]">
-                <ShieldCheck className="w-4 h-4 text-brand-gold" />
-              </div>
-              <div>
-                <p className="font-serif text-sm text-brand-ivory mb-1">Authentic Luxury</p>
-                <p className="text-xs text-brand-ivory/65 font-light leading-relaxed">Premium materials and expert craftsmanship on every piece.</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full border border-brand-gold/15 flex items-center justify-center shrink-0 bg-brand-gold/[0.04]">
-                <MessageCircle className="w-4 h-4 text-brand-gold" />
-              </div>
-              <div>
-                <p className="font-serif text-sm text-brand-ivory mb-1">Easy Ordering</p>
-                <p className="text-xs text-brand-ivory/65 font-light leading-relaxed">Message us on WhatsApp to place orders and get updates.</p>
-              </div>
-            </div>
-          </div>
+      <div className="gutter pt-8 pb-[clamp(4.5rem,10vw,10rem)]">
+        <p className="mb-7 text-ink/75" aria-live="polite">{products.length} pieces</p>
+        <div key={`${category}-${sort}`} className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-16">
+          {products.map((product, i) => (
+            <ProductCard key={product.id} product={product} order={i % 4} />
+          ))}
         </div>
       </div>
     </section>

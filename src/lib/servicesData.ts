@@ -61,7 +61,7 @@ export const servicesList: Service[] = [
     fullDescription: 'Our bridal service offers you the opportunity to wear a breathtaking, high-end designer gown. Each dress in our collection is meticulously maintained and tailored for a flawless fit.',
     coverImage: '/sercard/bridecard.webp',
     videoOverview: {
-      src: 'https://res.cloudinary.com/dwrcqtkjc/video/upload/v1787923934/port2_yoh7l2.mp4',
+      src: 'https://res.cloudinary.com/dwrcqtkjc/video/upload/v1787923377/port1_fqm0h8.mp4',
       overlayText: 'Experience True Elegance'
     },
     galleryImages: [

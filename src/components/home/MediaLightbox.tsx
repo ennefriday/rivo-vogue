@@ -58,13 +58,13 @@ function LightboxDialog({ item, onClose }: { item: LightboxMedia; onClose: () =>
         e.preventDefault();
         onClose();
       }}
-      className="lightbox fixed inset-0 m-0 w-screen h-dvh max-w-none max-h-none bg-brand-charcoal text-brand-ivory"
+      className="fade fixed inset-0 m-0 w-screen h-dvh max-w-none max-h-none bg-ink text-ivory"
     >
       <div className="flex flex-col h-full">
         <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-3">
           <div className="min-w-0">
-            <p className="font-serif !text-lg truncate">{item.title}</p>
-            {item.category && <p className="!text-sm text-brand-gold">{item.category}</p>}
+            <p className="title truncate">{item.title}</p>
+            {item.category && <p className="text-sm text-gold">{item.category}</p>}
           </div>
           <div className="flex gap-2 shrink-0">
             {isImage && (
@@ -72,7 +72,7 @@ function LightboxDialog({ item, onClose }: { item: LightboxMedia; onClose: () =>
                 type="button"
                 onClick={() => setIsZoomed((z) => !z)}
                 aria-label={isZoomed ? 'Zoom out' : 'Zoom in'}
-                className="w-12 h-12 flex items-center justify-center rounded-full border border-brand-gold/40 text-brand-gold hover:bg-brand-gold/15 focus-visible:outline-2 focus-visible:outline-brand-gold"
+                className="icon-btn !w-12 !h-12"
               >
                 {isZoomed ? <ZoomOut className="w-5 h-5" /> : <ZoomIn className="w-5 h-5" />}
               </button>
@@ -81,7 +81,7 @@ function LightboxDialog({ item, onClose }: { item: LightboxMedia; onClose: () =>
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="w-12 h-12 flex items-center justify-center rounded-full border border-brand-gold/40 text-brand-gold hover:bg-brand-gold/15 focus-visible:outline-2 focus-visible:outline-brand-gold"
+              className="icon-btn !w-12 !h-12"
             >
               <X className="w-5 h-5" />
             </button>
@@ -113,7 +113,7 @@ function LightboxDialog({ item, onClose }: { item: LightboxMedia; onClose: () =>
         </div>
 
         {item.caption && (
-          <p className="px-4 sm:px-6 py-4 !text-sm text-brand-ivory/75 text-center">{item.caption}</p>
+          <p className="px-4 sm:px-6 py-4 text-[0.9375rem] text-ivory/80 text-center">{item.caption}</p>
         )}
       </div>
     </dialog>

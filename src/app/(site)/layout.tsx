@@ -5,20 +5,26 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import MobileActionBar from "@/components/layout/MobileActionBar";
-import MotionProvider from "@/components/layout/MotionProvider";
+import Intro from "@/components/layout/Intro";
+import RevealObserver from "@/components/ui/RevealObserver";
 
-// Configure elegant serif and refined sans
-const fraunces = Fraunces({ 
+const fraunces = Fraunces({
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
   variable: "--font-fraunces",
   display: "swap",
 });
 
-const publicSans = Public_Sans({ 
+const publicSans = Public_Sans({
   subsets: ["latin"],
   variable: "--font-public-sans",
   display: "swap",
 });
+
+// Runs before first paint: turns scroll reveals on, and plays the logo opening once per visit.
+// If the page's own script never loads, reveals are switched off again so nothing stays hidden.
+const BOOT = `(function(d){d.dataset.js='';try{if(!sessionStorage.rvIntro&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='on';sessionStorage.rvIntro='1'}}catch(e){}setTimeout(function(){window.__revealReady||delete d.dataset.js},6000)})(document.documentElement)`;
 
 export const metadata: Metadata = {
   title: {
@@ -42,32 +48,27 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${fraunces.variable} ${publicSans.variable}`}>
-      <body className="antialiased selection:bg-brand-gold/30 selection:text-brand-ivory overflow-x-hidden min-h-screen flex flex-col bg-brand-charcoal text-brand-ivory">
-        {/* WCAG 2.1 AA Skip to Content Link */}
-        <a 
-          href="#main-content" 
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-50 bg-brand-gold text-brand-charcoal px-5 py-2.5 rounded-full font-sans text-xs tracking-wider uppercase font-medium shadow-xl focus-visible:ring-2 focus-visible:ring-brand-gold outline-none"
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${fraunces.variable} ${publicSans.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="antialiased overflow-x-clip min-h-screen flex flex-col">
+        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] btn btn-ink"
         >
           Skip to main content
         </a>
-
-        <MotionProvider>
-        {/* Global Floating/Sticky Header */}
+        <Intro />
         <Navbar />
-
-        {/* Main Content Area */}
-        <div id="main-content" className="flex-1 w-full relative">
-          {children}
-        </div>
-
-        {/* Global Floating WhatsApp Consultation Action */}
+        <div className="flex-1 w-full">{children}</div>
         <WhatsAppButton />
         <MobileActionBar />
-
-        {/* Global Asymmetrical Editorial Footer */}
         <Footer />
-        </MotionProvider>
+        <RevealObserver />
       </body>
     </html>
   );
